@@ -1,0 +1,73 @@
+<div class="rnw-eco-water-main">
+  <div class="page-width">
+    <div class="rnw-eco-water-sec">
+      <div class="rnw-eco-water-leftcolumn">
+        <h2>{{section.settings.title}}</h2>
+        <div class="inner_desc_ele">{{section.settings.subtext}}</div>
+      </div>
+      <div class="rnw-eco-water-rightcolumn">
+        <div class="rnw-eco-water-rightcolumn-content">
+          <h2>{{section.settings.title1}}</h2>
+          <div class="inner_desc_ele">
+            <div class="inner_desc_ele_first">{{section.settings.subtext1}}</div>
+            <a href="{{ section.settings.url }}">See results</a>
+            <div class="inner_desc_ele_second">{{section.settings.subtext2}}</div>
+          </div>
+        </div>
+        <div class="rnw-eco-water-rightcolumn-img">
+          <img src="{{section.settings.image | img_url:'master'}}">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Event description",
+    "settings": [
+      {
+        	"type": "text",  
+        	"id": "title",  
+        	"label": "Left column heading"
+      },
+      {
+            "type": "richtext",
+            "id": "subtext",
+            "label": "Light column content"
+      },
+      {
+        	"type": "text",  
+        	"id": "title1",  
+        	"label": "Right column heading"
+      },
+      {
+            "type": "richtext",
+            "id": "subtext1",
+            "label": "Right Column uppercontent"
+      },
+      {
+            "type": "richtext",
+            "id": "subtext2",
+            "label": "Right column lowercontent"
+      },
+      {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Right column image"
+        },
+      {
+        	"type": "url",  
+        	"id": "url",  
+        	"label": "Button URL"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Event description",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

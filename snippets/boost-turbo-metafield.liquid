@@ -1,0 +1,26 @@
+{% assign pr =  product.metafields.custom.alternative_products.value %}
+
+{% for rel in pr %}
+  {% if forloop.index == 1 %}
+   
+    <div class="arne-color-swatch-containers">  
+        <div class="arne-color-swatch-element active">
+          <div class="arne-color-swatch-wrapper">
+              <img src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}" title="{{ product.title }}" />
+          </div>
+        </div>
+      {% for rel in pr %}
+          <div class="arne-color-swatch-element" rel_handle="/products/{{ rel.handle }}">
+            <div class="arne-color-swatch-wrapper">
+              <a href="{{ rel.url }}">
+                <img src="{{ rel.featured_image | img_url: 'master' }}" alt="{{ rel.title }}" title="{{ rel.title }}" />
+              </a>
+              <script type="application/json">
+                {{ rel.variants | json }}
+              </script>
+            </div>
+          </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endfor %}

@@ -1,0 +1,69 @@
+<div class="about-sec-btm">
+  <div class="page-width">
+    <div class="about-banner second-slider">
+      <div class="top-banner">
+        <div class="top-banner-content">
+          <h2>Our Running Events</h2>
+          <a href="" class="btn">See all</a>
+        </div>
+        <div class="top-banner-img">
+          <div class="bottom-banner-img-inner owl-carousel">
+            {%- for block in section.blocks  -%}
+              <div class="item">
+                <img class="small--about" src="{{block.settings.img | img_url: 'master' }}" />
+                <div class="content_info">
+                  <h3>{{ block.settings.name }}</h3>
+                  <p>{{ block.settings.position }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "About slider",
+    "settings": [],
+    "presets": [
+      {
+        "name": "About slider",
+        "category":"Image"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Name",
+            "default": "Trafford 10K"
+          },
+          {
+            "type": "text",
+            "id": "position",
+            "label": "Month",
+            "default": "March"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

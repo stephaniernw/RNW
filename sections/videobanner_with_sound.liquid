@@ -1,0 +1,124 @@
+<div class="with_sound_vd videobanner-wrapper{% if section.settings.showd %} small--hide{% endif %}">
+    {% if section.settings.vd1 != blank %}
+      <div class="video_desktop_wrapper small--hide">
+        {%- if section.settings.button_link_1 != blank -%}<a href="{{ section.settings.button_link_1 }}">
+        {{ section.settings.vd1 | video_tag: autoplay: true, loop: true, muted: true, controls: false, controlslist: 'nodownload', class: 'videovideo_sound', width: '100%', id: 'vid', playsinline: true }}
+        </a>{% endif %}
+      </div>
+      {% assign mvidep = section.settings.vd1 %}
+      {% unless section.settings.vd2 == blank %}
+        {% assign mvidep = section.settings.vd2 %}
+      {% endunless %}
+      <div class="video_desktop_wrapper medium-up--hide">
+        {%- if section.settings.button_link_1 != blank -%}<a href="{{ section.settings.button_link_1 }}">
+        {{ mvidep | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'videovideo_sound', controlslist: 'nodownload', width: '100%', playsinline: true }}
+        </a>{% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.sound %}
+      <button type="button" class="muted_btn sound_on">
+        <svg class="with_sound_svg" xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.553 3.064A.75.75 0 0112 3.75v16.5a.75.75 0 01-1.255.555L5.46 16H2.75A1.75 1.75 0 011 14.25v-4.5C1 8.784 1.784 8 2.75 8h2.71l5.285-4.805a.75.75 0 01.808-.13zM10.5 5.445l-4.245 3.86a.75.75 0 01-.505.195h-3a.25.25 0 00-.25.25v4.5c0 .138.112.25.25.25h3a.75.75 0 01.505.195l4.245 3.86V5.445z"/><path d="M18.718 4.222a.75.75 0 011.06 0c4.296 4.296 4.296 11.26 0 15.556a.75.75 0 01-1.06-1.06 9.5 9.5 0 000-13.436.75.75 0 010-1.06z"/><path d="M16.243 7.757a.75.75 0 10-1.061 1.061 4.5 4.5 0 010 6.364.75.75 0 001.06 1.06 6 6 0 000-8.485z"/></svg>
+        <svg class="no_sound_svg" xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px" viewBox="0 0 16 16">
+            <path d="M14.266 1.264l-13 13 .47.472 3.239-3.238L8 14.666V8.473l2.312-2.313c.467.542.737 1.227.737 1.947 0 .796-.316 1.559-.88 2.122l-.353.353.707.707.354-.353a4 4 0 0 0 1.172-2.829c0-.985-.377-1.923-1.03-2.654l1.422-1.422a5.994 5.994 0 0 1 1.608 4.076 5.999 5.999 0 0 1-1.758 4.243l-.354.353.707.707.354-.353a7 7 0 0 0 2.05-4.95 6.994 6.994 0 0 0-1.9-4.783l1.588-1.588zM8 1.334L4.5 5H1.871S1 5.894 1 8.002C1 10.11 1.871 11 1.871 11h1.422L8 6.293z" opacity=".8" fill="gray"/>
+        </svg>
+      </button>
+
+      <button type="button" class="play_btn play_on">
+        <svg class="pay_btn_svg reduce_size" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000" height="800px" width="800px" version="1.1" id="Layer_1" viewBox="0 0 512.055 512.055" xml:space="preserve">
+        	<g>
+        		<path d="M500.235,236.946L30.901,2.28C16.717-4.813,0.028,5.502,0.028,21.361v469.333c0,15.859,16.689,26.173,30.874,19.081    l469.333-234.667C515.958,267.247,515.958,244.808,500.235,236.946z M42.694,456.176V55.879l400.297,200.149L42.694,456.176z"/>
+        	</g>
+        </g>
+        </svg>
+        <svg class="pause_btn_svg" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+        <path d="M8 5V19M16 5V19" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      
+    {% endif %}
+    
+    <div class="page-width">
+      <div class="videocontent">
+        <div class="top_video_content">
+        {% if section.settings.heading != blank %}
+          <h2 class="banner__heading inline-richtext">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% unless section.settings.button_label_1 == blank %}
+          <div class="hero__link">
+            <a href="{{ section.settings.button_link_1 }}" class="btn btn--inverse">{{ section.settings.button_label_1 }}</a>
+          </div>
+        {% endunless %}
+        </div>
+      </div>
+    </div>
+</div>
+
+{% if section.settings.video != blank or section.settings.videom != blank %}
+  <button style="visibility: hidden;height: 0; width: 0;overflow: hidden;padding: 0;" id="videobuttonclick_sound">Play</button>
+{% endif %}
+
+<script>
+  $('#videobuttonclick_sound').click(function() {
+    document.querySelector('.videovideo_sound').play();
+  });
+  
+  $(document).ready(function() {
+    setTimeout(function() {      
+      $('#videobuttonclick_sound').click();
+    },1500)
+  });
+
+  window.addEventListener('scroll', () => {
+	document.querySelector('.videovideo_sound').play();
+  })
+</script>
+
+{% schema %}
+  {
+    "name": "Video Banner with sound",
+    "presets": [
+      {
+       "name": "Video Banner with sound"
+      }
+    ],
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showd",
+        "label": "Show desktop only"
+      },
+      {
+        "type": "video",
+        "id": "vd1",
+        "label": "Desktop video"
+      },
+      {
+        "type": "video",
+        "id": "vd2",
+        "label": "Mobile video"
+      },
+      {
+        "type": "checkbox",
+        "id": "sound",
+        "label": "Sound On?"
+      },
+      {
+        "type": "richtext",
+        "id": "heading",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "button_label_1",
+        "label": "Button text"
+      },
+      {
+        "type": "url",
+        "id": "button_link_1",
+        "label": "URL"
+      }
+    ]
+  }
+{% endschema %}
+

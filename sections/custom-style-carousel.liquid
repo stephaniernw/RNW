@@ -1,0 +1,176 @@
+<div class="custom_style_caro_wrapper">
+  <div class="page-width">
+    {% comment %} Tabber Buttons {% endcomment %}
+     <div class="section-header">
+      <h2 class="section-header__title">
+            {% comment %} <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 18 20" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M11 0L1.57143 20H0L9.42857 0H11Z" fill="#1FD31B"></path>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M18 0L8.57143 20H7L16.4286 0H18Z" fill="#1FD31B"></path>
+            </svg> {% endcomment %}
+            <span>
+              {{section.settings.title | default: 'NEW IN'}}
+            </span>
+          </h2>
+
+      {% comment %} <div class="ww-tabs-wrapper">
+        <button class="ww-tab-btn active" data-filter="footwear">FOOTWEAR</button>
+        <button class="ww-tab-btn" data-filter="apparel">APPAREL</button>
+      </div> {% endcomment %}
+    </div>
+
+    {% comment %} The Carousel Container {% endcomment %}
+    <div class="owl-carousel owl-theme" id="owl-{{ section.id }}">
+      {% for block in section.blocks %}
+        {% comment %} Add the category as a data attribute {% endcomment %}
+        <div class="item style-card" data-category="{{ block.settings.category | handleize }}" {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.link }}" class="style-card__link">
+            <div class="style-card__image">
+              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy' }}
+            </div>
+            <div class="style-card__meta">
+              <span class="style-card__vendor">{{ block.settings.vendor }}</span>
+              <h3 class="style-card__title">{{ block.settings.style_name }}</h3>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Style Carousel",
+  "class": "index-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "New In" }
+  ],
+  "blocks": [
+    {
+      "type": "style_item",
+      "name": "Style Item",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "vendor", "label": "Vendor" },
+        { "type": "text", "id": "style_name", "label": "Style Name" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Style Carousel" }]
+}
+{% endschema %}
+
+{% comment %} ,
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "footwear", "label": "Footwear" },
+            { "value": "apparel", "label": "Apparel" }
+          ],
+          "default": "footwear"
+        } {% endcomment %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const owlSelector = $('#owl-{{ section.id }}');
+  const masterSlides = owlSelector.html(); // Save all slides on load
+{% comment %} function initOwl(filter = 'footwear') { {% endcomment %}
+  function initOwl() {
+    // 1. Destroy existing carousel
+    {% comment %} if (owlSelector.hasClass('owl-loaded')) {
+      owlSelector.owlCarousel('destroy').removeClass('owl-loaded');
+    } {% endcomment %}
+
+    // 2. Filter HTML
+    owlSelector.html(masterSlides); // Restore all
+    {% comment %} if (filter !== 'all') {
+      owlSelector.find('.item').not(`[data-category="${filter}"]`).remove();
+    } {% endcomment %}
+
+    // 3. Re-initialize
+    owlSelector.owlCarousel({
+      margin: 20,
+      stagePadding: 60,
+      nav: true,
+      dots: false,
+      loop: true,
+      responsive: { 0: { items: 1 }, 768: { items: 4 }, 1200: { items: 5 } }
+    });
+  }
+
+  // Tab Click Events
+  {% comment %} $('.ww-tab-btn').on('click', function() {
+    $('.ww-tab-btn').removeClass('active');
+    $(this).addClass('active');
+    
+    const filterValue = $(this).data('filter');
+    initOwl(filterValue);
+  }); {% endcomment %}
+
+  initOwl(); // Run on load
+});
+</script>
+
+
+<style>
+  .ww-tabs-wrapper {
+    display: flex;
+    gap: 10px;
+  }
+  .ww-tab-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid #f7f7f7;
+    background: #f7f7f7;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ww-tab-btn.active {
+    background: #000;
+    color: white;
+    border-color: #000;
+  }
+  span.style-card__vendor {
+    color: #b8b8b8;
+    font-size: 13px;
+    font-style: normal;
+    line-height: 16px;
+  }
+
+  h3.style-card__title {
+    color: var(--rnw-bf-dark-3, #000);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .style-card__meta {
+    margin-top: 15px;
+  }
+  .custom_style_caro_wrapper .owl-stage {
+    padding-left: 0 !important;
+  }
+  .custom_style_caro_wrapper .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .custom_style_caro_wrapper .owl-nav button {
+    margin: 0 !important;
+  }
+  .custom_style_caro_wrapper .owl-nav button {
+    background: transparent !important;
+    color: #000000 !important;
+  }
+  .item.style-card {
+    padding: 10px;
+  }
+</style>
+

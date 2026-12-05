@@ -1,0 +1,253 @@
+{% comment %}
+Snippet Arguments
+- collection: Liquid 'collection' or 'search' object
+- items: Paginated 'collection.products' or 'search.results' list. Cannot be pulled from the the 'collection' object passed in above
+- enable_sidebar: boolean
+- filter_style: 'sidebar' or 'drawer'
+- enable_sort: boolean
+- enable_collection_count
+- per_row
+- mobile_flush_grid
+- quick_shop_enable
+{% endcomment %}
+
+{% liquid
+  if collection.products
+    assign count = collection.products_count
+    assign count_label = 'collections.general.items_with_count'
+  endif
+
+  if collection.results
+    assign count = collection.results_count
+    assign count_label = 'general.search.result_count'
+  endif
+
+  assign filters = collection.filters
+  assign sort_by = collection.sort_by
+  assign default_sort_by = collection.default_sort_by
+  assign sort_options = collection.sort_options
+  assign current_filter_size = 0
+
+  for filter in filters
+    assign current_filter_size = current_filter_size | plus: filter.active_values.size
+  endfor
+%}
+
+<div class="collection-grid__wrapper">
+  <div class="collection-filter">
+    <button type="button" class="filter_toggle">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none" class="hd">
+        <path d="M0.578125 0.578125L13.6665 13.6665" stroke-width="1.63611" stroke-linejoin="round" stroke="#272727"/>
+        <path d="M13.668 0.578125L0.579601 13.6665" stroke-width="1.63611" stroke-linejoin="round" stroke="#272727"/>
+      </svg>
+      <span class="hd">Close filter</span>
+      <span class="sh">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
+          <path d="M8.17616 4.90524C7.10824 4.90524 6.19974 4.22272 5.86307 3.27009L0.818292 3.27016C0.366776 3.27016 0.000751368 2.90414 0.000751388 2.45262C0.000751408 2.00111 0.366776 1.63508 0.818292 1.63508L5.86335 1.63434C6.20025 0.682137 7.10854 -4.04025e-07 8.17616 -3.57358e-07C9.24377 -3.10692e-07 10.1521 0.682137 10.489 1.63434L15.534 1.63508C15.9855 1.63508 16.3516 2.00111 16.3516 2.45262C16.3516 2.90414 15.9855 3.27016 15.534 3.27016L10.4892 3.27009C10.1526 4.22272 9.24407 4.90524 8.17616 4.90524ZM8.17802 3.27144C8.62954 3.27144 8.99556 2.90541 8.99556 2.4539C8.99556 2.00238 8.62954 1.63636 8.17802 1.63636C7.72651 1.63636 7.36048 2.00238 7.36048 2.4539C7.36048 2.90541 7.72651 3.27144 8.17802 3.27144ZM2.45337 10.6294C1.09883 10.6294 0.000751079 9.53137 0.000751138 8.17683C0.000751197 6.82228 1.09883 5.7242 2.45337 5.7242C3.52099 5.7242 4.42927 6.40634 4.76618 7.35855L15.534 7.35929C15.9855 7.35929 16.3516 7.72531 16.3516 8.17683C16.3516 8.62834 15.9855 8.99437 15.534 8.99437L4.76646 8.99429C4.42979 9.94692 3.52129 10.6294 2.45337 10.6294ZM2.45534 8.99564C2.90685 8.99564 3.27288 8.62962 3.27288 8.1781C3.27288 7.72659 2.90685 7.36056 2.45534 7.36056C2.00382 7.36056 1.6378 7.72659 1.6378 8.1781C1.6378 8.62962 2.00382 8.99564 2.45534 8.99564ZM13.8989 16.3537C12.8265 16.3537 11.9148 15.6653 11.5816 14.7063C11.5379 14.7147 11.4926 14.7186 11.4463 14.7186L0.818292 14.7186C0.366777 14.7186 0.000750868 14.3525 0.000750888 13.901C0.000750907 13.4495 0.366777 13.0835 0.818292 13.0835L11.4463 13.0835C11.4926 13.0835 11.5379 13.0873 11.582 13.0947C11.9148 12.1367 12.8265 11.4484 13.8989 11.4484C15.2535 11.4484 16.3516 12.5465 16.3516 13.901C16.3516 15.2556 15.2535 16.3537 13.8989 16.3537ZM13.8977 14.7138C14.3492 14.7138 14.7152 14.3477 14.7152 13.8962C14.7152 13.4447 14.3492 13.0787 13.8977 13.0787C13.4461 13.0787 13.0801 13.4447 13.0801 13.8962C13.0801 14.3477 13.4461 14.7138 13.8977 14.7138Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+        </svg>
+        Filter
+      </span>
+    </button>
+    <div class="collection-filter__item collection-filter__item--drawer">
+      <button
+        type="button"
+        class="js-drawer-open-collection-filters btn btn--tertiary{% unless current_filter_size == 0 %} btn--tertiary-active{% endunless %}"
+        aria-controls="FilterDrawer">
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-filter" viewBox="0 0 64 64"><title>icon-filter</title><path d="M48 42h10m-10 0a5 5 0 1 1-5-5 5 5 0 0 1 5 5ZM7 42h31M16 22H6m10 0a5 5 0 1 1 5 5 5 5 0 0 1-5-5Zm41 0H26"/></svg>
+          {{ 'collections.filters.title_tags' | t }}
+          {%- if current_filter_size > 0 -%}
+              ({{ current_filter_size }})
+          {%- endif -%}
+      </button>
+    </div>
+
+    <div class="collection-filter__item collection-filter__item--count small--hide">
+      {%- if enable_collection_count -%}
+        {{ count_label | t: count: count }}
+      {%- endif -%}
+    </div>
+
+    <div class="collection-filter__item collection-filter__item--sort">
+        <div class="collection-filter__sort-container">
+        {%- assign sort_by = sort_by | default: default_sort_by -%}
+        <label for="SortBy" class="hidden-label">{{ 'collections.sorting.title' | t }}</label>
+        <select name="SortBy" id="SortBy" data-default-sortby="{{ default_sort_by }}">
+          <option value="title-ascending"{% if sort_by == default_sort_by %} selected="selected"{% endif %}>{{ 'collections.sorting.title' | t }}</option>
+          {%- for option in sort_options -%}
+          <option value="{{ option.value }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+        </div>
+    </div>
+  </div>
+
+  <div class="selected_filters">
+
+<ul class="no-bullets tag-list tag-list--active-tags">
+{%- for filter in filters -%}
+  {%- assign filter_index = forloop.index -%}
+
+  {%- for filter_value in filter.active_values -%}
+  <li class="tag tag--remove ele_{{ filter_value.label | handle }}">
+    <a class="btn btn--small" href="{{ filter_value.url_to_remove }}">
+      {{ filter_value.label | replace: 'colour_', '' | replace: 'width_', '' }}
+    </a>
+    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><title>icon-X</title><path d="m19 17.61 27.12 27.13m0-27.12L19 44.74"/></svg>
+  </li>
+  {%- endfor -%}
+{%- endfor -%}
+</ul>
+  </div>
+  {% comment %} <div class="grid grid--uniform{% if mobile_flush_grid %} small--grid--flush{% endif %}"{% unless enable_collection_count %} data-scroll-to{% endunless %}>
+    {%- for item in items -%}
+      {%- if item.object_type == 'product' -%}
+        {%- render 'product-grid-item',
+          product: item,
+          per_row: per_row,
+          quick_shop_enable: quick_shop_enable
+        -%}
+      {%- else -%}
+        {%- render 'search-grid-item',
+          item: item,
+          per_row: per_row
+        %}
+      {%- endif -%}
+    {%- endfor -%}
+  </div> {% endcomment %}
+
+  <div class="product_filter_wrapper">
+          <div class="grid__item medium-up--one-fifth grid__item--sidebar">
+          {%- render 'collection-grid-filters',
+            collection: collection,
+            enable_sidebar: section.settings.enable_sidebar,
+            filter_style: section.settings.filter_style,
+            collapsed: section.settings.collapsed,
+            enable_color_swatches: section.settings.enable_color_swatches,
+            enable_swatch_labels: section.settings.enable_swatch_labels
+          -%}
+        </div>
+
+  <div class="grid grid--uniform{% if mobile_flush_grid %} small--grid--flush{% endif %}"{% unless enable_collection_count %} data-scroll-to{% endunless %}>
+    {%- for item in items -%}
+      {%- if item.object_type == 'product' -%}
+        {%- assign product = item -%}
+{%- assign show_product_by_size = true -%}
+
+{%- for filter in collection.filters -%}
+  {%- assign filter_label = filter.label | handle -%}
+
+  {%- if filter_label == 'size' or filter_label == 'shoe-size' or filter_label == 'size_clothing' -%}
+    {%- if filter.active_values.size > 0 -%}
+      {%- assign matches_any_active_size = false -%}
+
+      {%- for value in filter.active_values -%}
+        {%- assign raw_val = value.value | downcase | strip -%}
+        {%- assign raw_label = value.label | downcase | strip -%}
+
+        {%- comment -%} Simplified: Direct token assignment {%- endcomment -%}
+        {%- assign group_tokens = raw_val | append: ',' | append: raw_label -%}
+        {%- assign tokens_list = group_tokens | split: ',' -%}
+
+        {%- for variant in product.variants -%}
+          {%- if variant.available -%}
+            {%- assign v_opt1 = variant.option1 | downcase | strip -%}
+            {%- assign v_opt2 = variant.option2 | downcase | strip -%}
+            {%- assign v_opt3 = variant.option3 | downcase | strip -%}
+
+            {%- for token in tokens_list -%}
+              {%- assign clean_token = token | strip -%}
+              {%- if clean_token != blank -%}
+                {%- if clean_token.size <= 2 -%}
+                  {%- if v_opt1 == clean_token or v_opt2 == clean_token or v_opt3 == clean_token -%}
+                    {%- assign matches_any_active_size = true -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- else -%}
+                  {%- if v_opt1 == clean_token or v_opt1 contains clean_token or clean_token contains v_opt1 or v_opt2 == clean_token or v_opt2 contains clean_token or clean_token contains v_opt2 or v_opt3 == clean_token or v_opt3 contains clean_token or clean_token contains v_opt3 -%}
+                    {%- assign matches_any_active_size = true -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if matches_any_active_size -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if matches_any_active_size -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- unless matches_any_active_size -%}
+        {%- assign show_product_by_size = false -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+
+        {% if show_product_by_size %}
+          {%- render 'product-grid-item',
+            product: product,
+            per_row: per_row,
+            quick_shop_enable: quick_shop_enable
+          -%}
+        {% endif %}
+
+      {%- else -%}
+        {%- render 'search-grid-item',
+          item: item,
+          per_row: per_row
+        %}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+</div>
+
+{%- if enable_sidebar and filter_style != 'drawer' and collection.filters.size > 0 -%}
+{% comment %}
+  Sidebar enabled but not in drawer mode, only show filter button on mobile
+{% endcomment %}
+{% style %}
+@media screen and (min-width: 769px) {
+  .collection-filter__item--drawer {
+    display: none;
+  }
+  .collection-filter__item--count {
+    text-align: left;
+  }
+  html[dir="rtl"] .collection-filter__item--count {
+    text-align: right;
+  }
+}
+{% endstyle %}
+{%- endif -%}
+
+{%- if enable_sidebar == false or collection.filters.size == 0 -%}
+{% comment %}
+    Disable sidebar & filter features
+{% endcomment %}
+{% style %}
+.collection-filter__item--drawer {
+  display: none;
+}
+.collection-filter__item--count {
+  text-align: left;
+}
+html[dir="rtl"] .collection-filter__item--count {
+  text-align: right;
+}
+{% endstyle %}
+{%- endif -%}
+
+{%- unless enable_sort -%}
+{% style %}
+.collection-filter__sort-container {
+  display: none;
+}
+{% endstyle %}
+{%- endunless -%}

@@ -1,0 +1,205 @@
+<div class="rnw-race-topbanner-main">
+  <div class="page-width">
+    <div class="rnw-race-topbanner-sec">
+      <div class="rnw-race-topbanner-uppersec">
+        <div class="rnw-race-topbanner-uppersec-in">
+          <div class="rnw-race-topbanner-uppersec-in-content">
+            <h2 class="rnw-race-topbanner-green">{{section.settings.title}}</h2>
+            <h2 class="rnw-race-topbanner">{{section.settings.sectoptitle}}</h2>
+            {% unless section.settings.topdesc == blank %}
+              <div class="rte">{{section.settings.topdesc}}</div>
+            {% endunless %}
+
+            
+        <div class="buttons-wrapper-event">
+          <div class="buttons-wrapper-event_inner">
+              {% unless section.settings.btn == blank %}
+                <a target="_blank" href="{{ section.settings.url }}">{{ section.settings.btn }}</a>
+              {% endunless %}
+          </div>
+        </div>
+            
+          </div>
+          {% unless section.settings.bannerimage == blank %}
+          <div class="rnw-race-topbanner-image">
+            <img src="{{section.settings.bannerimage | img_url:'master'}}" class="small--hide" />
+            {% assign meventimg = section.settings.bannerimage %}
+            {% unless section.settings.mbannerimage == blank %}
+              {% assign meventimg = section.settings.mbannerimage %}
+            {% endunless %}
+            <img src="{{meventimg | img_url:'master'}}" class="medium-up--hide" />
+          </div>
+          {% endunless %}
+        </div>
+      </div>
+
+      {% if section.settings.text != blank or section.settings.midtitle != blank or section.settings.subtext != blank or section.settings.btn2 != blank or section.settings.btn3 != blank %}
+      <div class="rnw-race-topbanner-midsec">
+        <span>{{section.settings.text}}</span>
+        <h2>{{section.settings.midtitle}}</h2>
+        <div class="rte">{{section.settings.subtext}}</div>
+
+        {% unless section.settings.logoimg == blank %}
+          <div class="logoimg_featured_icon">
+            <img src="{{ section.settings.logoimg | img_url: 'master' }}" />
+          </div>
+        {% endunless %}
+        <div class="buttons-wrapper-event">
+          <div class="buttons-wrapper-event_inner">
+              {% unless section.settings.btn2 == blank %}
+                <a target="_blank" href="{{ section.settings.url2 }}">{{ section.settings.btn2 }}</a>
+              {% endunless %}
+              {% unless section.settings.btn3 == blank %}
+                <a target="_blank" href="{{ section.settings.url3 }}">{{ section.settings.btn3 }}</a>
+              {% endunless %}
+              {% unless section.settings.btn4 == blank %}
+                <a target="_blank" href="{{ section.settings.url4 }}">{{ section.settings.btn4 }}</a>
+              {% endunless %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      
+      <div class="rnw-race-topbanner-bottomsec">
+        {% for block in section.blocks %}
+          <div class="rnw-race-topbanner-bottomsec-child infoindex-{{ forloop.index }}">
+            <span class="color-grey">{{ block.settings.label }}</span>
+            <h2>{{ block.settings.value }}</h2>
+            <span class="color-grren">{{ block.settings.unit }}</span>
+          </div>
+          {% unless forloop.last %}
+          <svg xmlns="http://www.w3.org/2000/svg" class="line_svg_index-{{ forloop.index }}" width="2" height="71" viewBox="0 0 2 71" fill="none">
+            <path d="M0.546875 70.2715L0.546878 0.273437" stroke="#D9D9D9"/>
+          </svg>
+          {% endunless %}
+        {% endfor %}
+              
+      </div>
+    </div>
+  </div>
+</div>
+              
+             
+{% schema %}
+  {
+    "name": "Event banner",
+    "max_blocks": 6,
+    "settings": [
+      {
+      	"type": "text",  
+      	"id": "title",  
+      	"label": "Top Subtitle"
+      },
+      {
+      	"type": "text",  
+      	"id": "sectoptitle",  
+      	"label": "Top Title"
+      },
+      {
+      	"type": "richtext",  
+      	"id": "topdesc",  
+      	"label": "Top Desc"
+      },
+      {
+      	"type": "image_picker",  
+      	"id": "logoimg",  
+      	"label": "Feature icon"
+      },
+      {
+        "type": "text",
+        "id": "btn",
+        "label": "Button Text",
+        "default": "BoOK NOW"
+      },
+      {
+        "type": "url",
+        "id": "url",
+        "label": "Button URL"
+      },  
+      {
+        "type": "text",
+        "id": "btn2",
+        "label": "Bottom Button 2 Text"
+      },
+      {
+        "type": "url",
+        "id": "url2",
+        "label": "Bottom Button 2 URL"
+      },  
+      {
+        "type": "text",
+        "id": "btn3",
+        "label": "Bottom Button 3 Text"
+      },
+      {
+        "type": "url",
+        "id": "url3",
+        "label": "Bottom Button 3 URL"
+      },     
+      {
+        "type": "text",
+        "id": "btn4",
+        "label": "Bottom Button 4 Text"
+      },
+      {
+        "type": "url",
+        "id": "url4",
+        "label": "Bottom Button 4 URL"
+      },      
+      {
+        "type": "image_picker",
+        "id": "bannerimage",
+        "label": "Baner image"
+      },      
+      {
+        "type": "image_picker",
+        "id": "mbannerimage",
+        "label": "Mobile Baner image"
+      },
+      {
+        "type": "text",  
+        "id": "text",  
+        "label": "Bottom Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "midtitle",
+        "label": "Bottom Title"
+      },
+      {
+        "type": "richtext",
+        "id": "subtext",
+        "label": "Description"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Event banner",
+        "category":"Text layout"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "info",
+        "type": "text",
+        "settings": [
+          {
+            "type": "text",
+            "id": "label",
+            "label": "Label"
+          },
+          {
+            "type": "text",
+            "id": "value",
+            "label": "Value"
+          },
+          {
+            "type": "text",
+            "id": "unit",
+            "label": "Unit"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

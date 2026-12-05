@@ -1,0 +1,9 @@
+{% layout none %}
+
+{
+  "id": {{ product.id }},
+  "metafields":{%- capture metafields -%}
+  {%- render 'boost-turbo-metafield' , product: product -%}
+  {%- endcapture -%}
+  {{ metafields | json }}
+}

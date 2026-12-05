@@ -1,0 +1,230 @@
+{%- assign disable_sticky_header = false -%}
+<div class="collection_header_wrp {% if collection.image %}collection_image_ele{% else %}no_collection_img_ele{% endif %}">
+  {%- if section.settings.enable -%}
+    {%- if section.settings.collection_image_enable -%}
+      <div
+        id="CollectionHeaderSection"
+        data-section-id="{{ section.id }}"
+        data-section-type="collection-header"
+      >
+        {% assign cls = '' %}
+        {% if collection.metafields.custom.collection_video_banner.value == blank
+          and collection.metafields.custom.collection_banner_image.value == blank
+        %}
+          {% assign cls = 'no-meta-img' %}
+        {% elsif collection.metafields.custom.collection_video_banner.value == blank and collection.image == blank %}
+          {% assign cls = 'no-meta-img' %}
+        {% elsif collection.metafields.custom.collection_banner_image.value == blank and collection.image == blank %}
+          {% assign cls = 'no-meta-img' %}
+        {% endif %}
+        {% if collection.template_suffix == 'featured-brand' %}
+          <div class="featured_banner_ele">
+            {% if collection.metafields.custom.collection_video_banner.value != blank %}
+              <div class="metafield-collection-img_ele video_banner_collection_ele small--hide">
+                {{
+                  collection.metafields.custom.collection_video_banner.value
+                  | video_tag: muted: true, autoplay: true, loop: true, controles: false, playsinline: true
+                }}
+              </div>
+
+              {% assign mvi = collection.metafields.custom.collection_video_banner %}
+              {% unless collection.metafields.custom.mobile_collection_video_banner == blank %}
+                {% assign mvi = collection.metafields.custom.mobile_collection_video_banner %}
+              {% endunless %}
+              <div class="metafield-collection-img_ele video_banner_collection_ele medium-up--hide">
+                {{
+                  mvi.value
+                  | video_tag: muted: true, autoplay: true, loop: true, controles: false, playsinline: true
+                }}
+              </div>
+            {% elsif collection.metafields.custom.collection_banner_image != blank %}
+              {% assign mmeta_img = collection.metafields.custom.collection_banner_image %}
+              {% unless collection.metafields.custom.mobile_collection_banner_image == blank %}
+                {% assign mmeta_img = collection.metafields.custom.mobile_collection_banner_image %}
+              {% endunless %}
+              <div class="metafield-collection-img_ele">
+                <img
+                  src="{{ collection.metafields.custom.collection_banner_image | img_url: 'master' }}"
+                  class="small-hide"
+                >
+                <img src="{{ mmeta_img | img_url: 'master' }}" class="medium-up-hide">
+              </div>
+            {% endif %}
+            <div class="lgogo_heading_wrapper">
+              <div class="page-width">
+                <div class="lgogo_heading_wrapper_in">
+                  {% unless collection.metafields.custom.brand_logo == blank %}
+                    <img class="logo_brand" src="{{ collection.metafields.custom.brand_logo | img_url: 'master' }}">
+                  {% endunless %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="page-width {{ cls }}">
+            <div class="collection-header-wrapper {{ collection.template_suffix }}">
+              <div class="collection-hero__text-wrapper {% if collection.image == blank %} no-collection-featured-image{% endif %}">
+                <h1 class="collection-hero__title">
+                  <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+                  {{- collection.title | escape -}}
+                </h1>
+
+                <div class="Rte">
+                  {% if collection.description.size > 300 %}
+                    <div class="product-description-full" style="display: none;">
+                      {{ collection.description }}
+                      <a class="readless" href="#">...Show less</a>
+                    </div>
+
+                    <div class="product-description-short">
+                      <div class="small--hide">
+                        {{ collection.description | strip_html | truncate: 300, '... ' -}}
+                        <a class="readmore" href="javascript:void(0)">Show more..</a>
+                      </div>
+                      <div class="medium-up--hide">
+                        {{ collection.description | strip_html | truncate: 200, '... ' -}}
+                        <a class="readmore" href="javascript:void(0)">Show more..</a>
+                      </div>
+                    </div>
+                  {% else %}
+                    {{ collection.description }}
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="collection_image">
+                {% unless collection.metafields.custom.collection_video_banner.value != blank
+                  and collection.metafields.custom.collection_banner_image.value != blank
+                %}
+                  {% if collection.image != blank %}
+                    <div class="main-collection-img">
+                      <img src="{{ collection.image | img_url: 'master' }}">
+                    </div>
+                  {% endif %}
+                {% endunless %}
+
+                {% if collection.metafields.custom.collection_video_banner.value != blank %}
+                  <div class="metafield-collection-img video_banner_collection_ele small--hide">
+                    {{
+                      collection.metafields.custom.collection_video_banner.value
+                      | video_tag: muted: true, autoplay: true, loop: true, controles: false, playsinline: true
+                    }}
+                  </div>
+              {% assign mvi = collection.metafields.custom.collection_video_banner %}
+              {% unless collection.metafields.custom.mobile_collection_video_banner == blank %}
+                {% assign mvi = collection.metafields.custom.mobile_collection_video_banner %}
+              {% endunless %}
+
+                  <div class="metafield-collection-img video_banner_collection_ele medium-up--hide">
+                    {{
+                      mvi.value
+                      | video_tag: muted: true, autoplay: true, loop: true, controles: false, playsinline: true
+                    }}
+                  </div>
+                  
+                {% endif %}
+                {% if collection.metafields.custom.collection_banner_image != blank %}
+                  <div class="metafield-collection-img">
+                    <img src="{{ collection.metafields.custom.collection_banner_image | img_url: 'master' }}">
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    {%- else -%}
+      {%- assign disable_sticky_header = true -%}
+      <div class="page-width page-content page-content--top">
+        <header class="section-header section-header--flush">
+          {%- render 'breadcrumbs' -%}
+          <h1 class="section-header__title">
+            {{ collection.title }}
+          </h1>
+
+          <div class="Rte collection_desc_without_image">
+            {% if collection.description.size > 300 %}
+              <div class="product-description-full" style="display: none;">
+                {{ collection.description }}
+                <a class="readless" href="#">...Show less</a>
+              </div>
+
+              <div class="product-description-short">
+                <div class="small--hide">
+                  {{ collection.description | strip_html | truncate: 300, '... ' -}}
+                  <a class="readmore" href="javascript:void(0)">Show more..</a>
+                </div>
+                <div class="medium-up--hide">
+                  {{ collection.description | strip_html | truncate: 200, '... ' -}}
+                  <a class="readmore" href="javascript:void(0)">Show more..</a>
+                </div>
+              </div>
+            {% else %}
+              {{ collection.description }}
+            {% endif %}
+          </div>
+        </header>
+      </div>
+    {%- endif -%}
+  {% else %}
+    {%- assign disable_sticky_header = true -%}
+  {%- endif -%}
+
+  {%- if disable_sticky_header -%}
+    {% comment %}
+      Div to trigger theme.CollectionHeader JS
+    {% endcomment %}
+    <div
+      id="CollectionHeaderSection"
+      data-section-id="{{ section.id }}"
+      data-section-type="collection-header"
+    ></div>
+  {%- endif -%}
+
+  {% render 'pill-layout' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collection-header.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "t:sections.collection-header.settings.enable.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "collection_image_enable",
+      "label": "t:sections.collection-header.settings.collection_image_enable.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "parallax",
+      "label": "t:sections.collection-header.settings.parallax.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "parallax_direction",
+      "label": "t:sections.background-image-text.settings.parallax_direction.label",
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.background-image-text.settings.parallax_direction.options.top.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.background-image-text.settings.parallax_direction.options.left.label"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.popups"]
+  }
+}
+{% endschema %}

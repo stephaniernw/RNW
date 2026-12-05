@@ -1,0 +1,116 @@
+<div class="rnw-columns-content-main">
+  <div class="page-width">
+    <div class="rnw-columns-content-sec">
+      <div class="rnw-columns-content-leftcolumn event_desc_inner_wrapper">
+        <div class="desc_inner_wrp">
+          <div class="rnw-columns-content-leftcolumn-icon-text dflex_wrp">
+            {% comment %} <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0L1.42857 17H0L8.57143 0L10 0Z" fill="#1FD31B"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M16 0L7.42857 17H6L14.5714 0L16 0Z" fill="#1FD31B"/>
+            </svg> {% endcomment %}
+            <h2>{{section.settings.lstitle}}</h2>
+          </div>
+          <div class="rte">{{section.settings.lssubtext}}</div>
+          <div class="course_logo">
+            
+          </div>
+        </div>
+      </div>
+      <div class="rnw-columns-content-rightcolumn event_desc_inner_wrapper">
+        <div class="desc_inner_wrp">
+          <div class="rnw-columns-content-rightcolumn-icon-text dflex_wrp">
+            {% comment %} <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0L1.42857 17H0L8.57143 0L10 0Z" fill="#1FD31B"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M16 0L7.42857 17H6L14.5714 0L16 0Z" fill="#1FD31B"/>
+            </svg> {% endcomment %}
+            <h2>{{section.settings.rstitle}}</h2>
+          </div>
+          <div class="rte">
+            <div class="rte_inner">
+              {{section.settings.rssubtext}}
+            </div>
+            {% assign timertime = section.settings.time %}
+                   
+            {% assign formatreq =  "now" | date:"%b %d, %Y %H:%M:%S" %}
+            {% assign timenowD = formatreq | date: "%s" %}
+            {% assign timertimeD = timertime | date: "%s" %}
+                
+            {% if section.settings.enable_timer and timenowD < timertimeD %}
+              {% render 'timer', end_date: section.settings.time %}
+            {% else %}
+              <script>
+                $(document).ready(function() {
+                  $('body').addClass('timerexpiredclosed');
+                });
+              </script>
+            {% endif %}
+          </div>  
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Event Details",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_timer",
+        "label": "Show timer",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "time",
+        "label": "Show timer till date",
+        "info": "August 30, 2024 24:00:00"
+      },
+      {
+        "type": "text",
+        "id": "updatetime",
+        "label": "Timer update string",
+        "default": "rnw",
+        "info": "When you update timer time, you must update this text (Text could be anything but unique every time)"
+      },
+      {
+          "type": "text",  
+          "id": "lstitle",  
+          "label": "Left column heading"
+      },
+      {
+            "type": "richtext",
+            "id": "lssubtext",
+            "label": "Left column content"
+       },
+      {
+          "type": "text",  
+          "id": "rstitle",  
+          "label": "Right column heading"
+      },
+      {
+            "type": "richtext",
+            "id": "rssubtext",
+            "label": "Right column content"
+       }
+    ],
+"presets": [
+      {
+        "name": "Event Details",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}
+
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'timer', end_date: {{section.settings.time}} %}"
+  to: "{% render 'timer', end_date: section.settings.time %}"
+  position: 2065..2118
+{% endcomment %}

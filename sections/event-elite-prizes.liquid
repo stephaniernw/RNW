@@ -1,0 +1,126 @@
+<div class="rnw-prizes-section-main">
+  <div class="page-width">
+    <div class="rnw-prizes-section-top-content">
+      <h2>{{ section.settings.title }}</h2>
+      {{ section.settings.desc }}
+    </div>
+    <div class="rnw-prizes-section-section">
+      
+      <div class="rnw-prizes-image-section">
+        <div class="rnw-prizes-image">
+          <img src="{{ section.settings.img | img_url: 'master' }}"/>
+        </div>
+        <div class="rnw-prizes-image-content-main">
+          <div class="rnw-prizes-image-upr-content">
+            <p>{{ section.settings.sub }}</p>
+            <h2>{{ section.settings.timg }}<br> <span>{{ section.settings.stimg }}</span></h2>
+          </div>
+          <div class="rnw-prizes-image-content">
+            {{ section.settings.mdesc }}
+          </div>
+        </div>
+      </div>
+      
+      <div class="rnw-prizes">          
+        <div class="rnw-prizes-sec rnw-prizes-sec-header">
+          <label class="mob_only_label medium-up--hide">Race | Male & Female</label>
+          <ul class="small--hide">
+            <li>Race</li>
+            <li>Male</li>
+            <li>Female</li>
+          </ul>
+        </div>
+        
+        <div class="rnw-prizes-sec">
+          {% for block in section.blocks %}
+            <ul>
+              <li><b>{{ block.settings.name }}</b></li>
+              <li>{{ block.settings.m }}</li>
+              <li>{{ block.settings.f }}</li>
+            </ul>
+          {% endfor %}
+        </div>
+      </div>
+    
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Event Elite prizes",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "PRIZES"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc",
+        "default": "<p>In order to reward and encourage a strong elite field of runners to our<br> events, please find below the following incentives:</p>"
+      },
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id": "sub",
+        "label": "Image Subheading",
+        "default": "Course Time Bonus"
+      },
+      {
+        "type": "text",
+        "id": "timg",
+        "label": "Image title",
+        "default": "£250 Cash"
+      },
+      {
+        "type": "text",
+        "id": "stimg",
+        "label": "Image Bottom Subtitle",
+        "default": "Winner Only"
+      },
+      {
+        "type": "richtext",
+        "id": "mdesc",
+        "label": "Image Desc",
+        "default": "<p><b>Top 3 prizes</b> <br>at all of our 10k events, <br>with <b>Top 5 prizes</b> <br>at Trafford 10k</p>"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Info",
+        "type": "info",
+        "settings": [
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Race name"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "m",
+            "label": "Male value"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "f",
+            "label": "Female value"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Event Elite prizes",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

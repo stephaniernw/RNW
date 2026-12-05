@@ -1,0 +1,64 @@
+<div class="rnw-fundraise-main">
+  <div class="page-width">
+    <div class="rnw-fundraise-sec">
+
+      {% if section.settings.leftcolumntitle != blank or section.settings.leftcolumncontent != blank  %}
+      <div class="rnw-fundraise-leftcolumn">
+        <h2>{{section.settings.leftcolumntitle}}</h2>
+        <div class="rte_event">{{section.settings.leftcolumncontent}}</div>
+      </div>
+      {% endif %}
+      
+      <div class="rnw-fundraise-rightcolumn">
+        <h2>{{section.settings.rightcolumntitle}}</h2>
+        <div class="rte_event">
+          <div class="rte_event_inner">
+            {{section.settings.rightcolumncontent}}          
+          </div>
+          {% unless section.settings.image == blank %}
+          <img src="{{section.settings.image | img_url: 'master' }}" />
+        {% endunless %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Event fundraise",
+    "settings": [
+      {
+        	"type": "text",  
+        	"id": "leftcolumntitle",  
+        	"label": "Left column title"
+      },
+      {
+            "type": "richtext",
+            "id": "leftcolumncontent",
+            "label": "Left column content"
+      },
+      {
+        	"type": "text",  
+        	"id": "rightcolumntitle",  
+        	"label": "Right column title"
+      },
+      {
+            "type": "richtext",
+            "id": "rightcolumncontent",
+            "label": "Right column content"
+      },
+      {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Right column image"
+        }
+    ],
+    "presets": [
+      {
+        "name": "Event fundraise",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

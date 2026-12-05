@@ -1,0 +1,238 @@
+<div class="rnw-gait-analysis">
+  <div class="page-width">
+    <div class="rnw-gait-analysis-section">
+      <div class="rnw-gait-analysis-content-columns"> 
+       <div class="rnw-gait-analysis-image-with-text">
+         
+        <div class="rnw-gait-analysis-image-with-text-img">
+          <img src="{{ section.settings.img | img_url: 'master' }}"/>
+        </div>
+         
+       <div class="rnw-gait-analysis-image-with-text-section">
+        <div class="rnw-gait-analysis-image-with-text-txt">
+          <h2 class="rnw-gait-analysis-image-with-text-heading"><span>STEP 1</span> {{ section.settings.stitle1 }}</h2>
+
+          {% for block in section.blocks %}
+            {% if block.type == 'Step-1' %}
+             <div class="rnw-gait-analysis-child-content-main">
+                <div class="rnw-gait-analysis-child-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M2.14062 5.17171L5.55733 8.80469L12.1406 1.80469" stroke="#1FD31B" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                  </svg>
+                  <span>{{ block.settings.title }}</span>
+                </div>
+                {{ block.settings.desc }}
+              </div>
+            {% endif %}
+          {% endfor %}
+                      
+          </div>
+        </div> 
+       </div>
+
+      <div class="rnw-gait-analysis-image-with-text-section-main">
+       <div class="rnw-gait-analysis-image-with-text-section image-with-text-section">
+        <div class="rnw-gait-analysis-image-with-text-txt">
+          <div class="inner_steps_wrp">
+          <h2 class="rnw-gait-analysis-image-with-text-heading"><span>STEP 2</span> {{ section.settings.stitle2 }}</h2>
+          
+           {% for block in section.blocks %}
+            {% if block.type == 'Step-2' %}
+             <div class="rnw-gait-analysis-child-content-main">
+                <div class="rnw-gait-analysis-child-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M2.14062 5.17171L5.55733 8.80469L12.1406 1.80469" stroke="#1FD31B" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                  </svg>
+                  <span>{{ block.settings.title }}</span>
+                </div>
+                {{ block.settings.desc }}
+              </div>
+            {% endif %}
+          {% endfor %}
+          </div>
+          <div class="step_notes">
+            <span>Note:</span> The email contact form contains some questions, but feel free to add any other information, which you think might be relevant.
+          </div>
+                    
+          </div>
+        </div> 
+                    
+      <div class="rnw-gait-analysis-image-with-text-section image-with-text-section">
+        <div class="rnw-gait-analysis-image-with-text-txt">
+          <div class="inner_steps_wrp">
+          <h2 class="rnw-gait-analysis-image-with-text-heading"><span>STEP 3</span> {{ section.settings.stitle3 }}</h2>
+            {% for block in section.blocks %}
+            {% if block.type == 'Step-3' %}
+             <div class="rnw-gait-analysis-child-content-main">
+                <div class="rnw-gait-analysis-child-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M2.14062 5.17171L5.55733 8.80469L12.1406 1.80469" stroke="#1FD31B" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                  </svg>
+                  <span>{{ block.settings.title }}</span>
+                </div>
+                {{ block.settings.desc }}
+              </div>
+            {% endif %}
+          {% endfor %}   
+          </div>
+          <div class="step_notes">
+            <span>Note:</span> Our online gait analysis service is solely at your own risk. All advice from Run North West is intended as a guide only. <br/><br/><strong>We also offer gait analysis in store free of charge with no need to book in advance</strong>, just pop into our store.
+          </div>                 
+          </div>
+        </div>
+                      
+      <div class="rnw-gait-analysis-image-with-text-section image-with-text-section">
+        <div class="rnw-gait-analysis-image-with-text-txt">
+          <div class="inner_steps_wrp">
+          <h2 class="rnw-gait-analysis-image-with-text-heading"><span>STEP 4</span> {{ section.settings.stitle4 }}</h2>
+            {% for block in section.blocks %}
+            {% if block.type == 'Step-4' %}
+             <div class="rnw-gait-analysis-child-content-main">
+                <div class="rnw-gait-analysis-child-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M2.14062 5.17171L5.55733 8.80469L12.1406 1.80469" stroke="#1FD31B" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                  </svg>
+                  <span>{{ block.settings.title }}</span>
+                </div>
+                {{ block.settings.desc }}
+              </div>
+            {% endif %}
+          {% endfor %}
+          </div>
+          <div class="step_notes">
+            <span>Note:</span> Note: Whilst an online gait analysis is helpful in making a recommendation, no online platform can replicate the analysis instore and we always advice customers that in store is the most thorough option.
+          </div>
+                    
+          </div>
+        </div>
+      </div>                    
+    </div>
+
+      <div class="bottom_gait-analysis_content">
+        <div class="rte">
+          {{ section.settings.bdesc }}
+        </div>
+        <div class="right_side_info">
+            <ul>
+              <li><img src="{{ 'phone_b.svg' | asset_url }}" /><span>+44 (0) 1625 528 887</span></li>
+              <li><img src="{{ 'email_b.svg' | asset_url }}" /><span>run@runnorthwest.co.uk</span></li>
+              <li><img src="{{ 'address_b.svg' | asset_url }}" /><span>1 Kings Close, Wilmslow, SK9 5EB</span></li>
+            </ul>
+        </div>
+      </div>
+                    
+  </div>
+</div>
+
+
+              
+{% schema %}
+  {
+    "name": "Gait analysis",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      },
+      {
+        "type": "richtext",
+        "id": "bdesc",
+        "label": "Bottom Desc",
+        "default": "<p>In no event will we be liable for any loss or damage in connection with the use of this service. If in doubt please consult your GP before taking part in any exercise and the use of a treadmill and setting up a camera behind the treadmill should be done in a safe manor and if applicable with consideration to other gym users.</p>"
+      },
+      {
+        "type": "text",
+        "id": "stitle1",
+        "label": "Step 1 Title"
+      },
+      {
+        "type": "text",
+        "id": "stitle2",
+        "label": "Step 2 Title"
+      },
+      {
+        "type": "text",
+        "id": "stitle3",
+        "label": "Step 3 Title"
+      },
+      {
+        "type": "text",
+        "id": "stitle4",
+        "label": "Step 4 Title"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Step 1",
+        "type":"Step-1",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Desc"
+          }          
+        ]
+      },
+      {
+        "name": "Step 2",
+        "type":"Step-2",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Desc"
+          }          
+        ]
+      },
+      {
+        "name": "Step 3",
+        "type":"Step-3",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Desc"
+          }          
+        ]
+      },
+      {
+        "name": "Step 4",
+        "type":"Step-4",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Desc"
+          }          
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Gait analysis",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

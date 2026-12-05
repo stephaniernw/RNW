@@ -1,0 +1,87 @@
+{% comment %}
+  JS-load cart markup without bloat of a full layout.
+
+  This is used in both the cart drawer and cart page.
+  When a quantity is changed, this file is scraped and data-products
+    is fully replaced to account for possible cart discounts changing
+
+  The cart-wide discount div also replaces what is originally in the cart
+    as it can change anytime a cart-item changes
+{% endcomment %}
+{% layout none %}
+
+<div class="cart__items"
+  data-count="{{ cart.item_count }}"
+  data-cart-subtotal="{{ cart.total_price }}">
+  {% for item in cart.items %}
+    {% if forloop.index == 1 %}
+      {%- if settings.cart_show_free_shipping_threshold -%}
+              {%- assign threshold_in_cents = settings.cart_free_shipping_threshold | times: 100 -%}
+              <style>
+                .progress {
+                    background: rgba(255,255,255,.1);
+                    justify-content: flex-start;
+                    border-radius: 100px;
+                    align-items: center;
+                    position: relative;
+                    display: flex;
+                    height: 4px;
+                    width: 100%;
+                    margin-top: 8px;
+                    background-color: #ececec;
+                }
+                .progress-value {
+                  animation: load 1.5s normal forwards;
+                  box-shadow: 0 10px 40px -10px #000000;
+                  border-radius: 100px;
+                  background: #000000;
+                  display: block !important;
+                  height: 4px;
+                  width: 0;
+                }
+              </style>
+        <div class="Cart__ShippingNotice Text--subdued">
+          <div class="Drawer__Container">
+            {%- if cart.total_price >= threshold_in_cents -%}
+              <p>Free shipping</p>
+              <style>
+                @keyframes load {
+                  0% { width: 0; }
+                  100% { width: 100%; }
+                }
+              </style>
+            {%- else -%}
+              {%- capture remaining_amount -%}<span data-money-convertible>{{ cart.total_price | minus: threshold_in_cents | abs | money_without_trailing_zeros }}</span>{%- endcapture -%}
+              <p>Spend {{ remaining_amount }} & Get Free shipping</p>
+              {% assign rm = cart.total_price | minus: threshold_in_cents %}
+              {% assign rm = rm | divided_by: 100.00 %}
+              {% assign pr = rm | divided_by: settings.cart_free_shipping_threshold %}
+              {% assign pr = pr | times: 100.00 %}
+              {% assign perc = 100 | plus: pr %}
+              <style>
+                @keyframes load {
+                  0% { width: 0; }
+                  100% { width: {{perc}}%; }
+                }
+              </style>
+            {%- endif -%}
+          </div>    
+          <div class="progress">
+            <div class="progress-value"></div>
+          </div>
+        </div>
+      {%- endif -%}
+    {% endif %}
+    {%- render 'cart-item', product: item, sizes: '100px', -%}
+  {% endfor %}
+</div>
+<div class="cart__discounts cart__item-sub cart__item-row{% if cart.cart_level_discount_applications == blank %} hide{% endif %}">
+  <div>{{ 'cart.general.discounts' | t }}</div>
+  <div>
+    {% for cart_discount in cart.cart_level_discount_applications %}
+      <div class="cart__discount">
+        {{ cart_discount.title }} (-{{ cart_discount.total_allocated_amount | money }})
+      </div>
+    {% endfor %}
+  </div>
+</div>

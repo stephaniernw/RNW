@@ -1,0 +1,49 @@
+{% assign pr =  product.metafields.custom.alternative_products.value %}
+{% assign metaproducts_ele = '' %}
+
+{% for rel in pr %}
+  {% if forloop.index == 1 %}
+    {% if product.metafields.custom.colour != blank %}{% endif %}
+    {% assign temptitle = product.title | split: ' - ' %}
+    {% assign temptitleF = temptitle[1] %}
+    {% unless product.metafields.custom.colour == blank %}
+      {% assign temptitleF = product.metafields.custom.colour %}
+    {% endunless %}
+    <label class="metaproducts_label">Colour: <span class="metaproductstitle">{{ temptitleF }}</span> </label>
+    
+    <div class="arne-color-swatch-containers">  
+        <div class="arne-color-swatch-element active {% unless product.available %} disabled_div{% endunless %}">
+          <div class="arne-color-swatch-wrapper">
+            <a href="javascript:void(0);">
+              <img loading="lazy" src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}" title="{{ product.title }}" />
+            </a>
+            <script type="application/json">
+              {{ product.variants | json }}
+            </script>
+          </div>
+        </div>
+      {% for rel in pr %}
+
+
+{%  assign showpro = false %}
+{% assign product_tags = rel.tags | join: ',' %}
+{% if rel.available or product_tags contains 'comingsoon' %}
+  {% assign showpro = true %}
+{% endif %}
+
+{% if showpro == true %}
+          <div class="arne-color-swatch-element {% unless rel.available %} disabled_div{% endunless %}" rel_handle="/products/{{ rel.handle }}">
+            <div class="arne-color-swatch-wrapper">
+              <a href="{{ rel.url }}">
+                <img loading="lazy" src="{{ rel.featured_image | img_url: 'master' }}" alt="{{ rel.title }}" title="{{ rel.title }}" />
+              </a>
+              <script type="application/json">
+                {{ rel.variants | json }}
+              </script>
+            </div>
+          </div>
+          {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endfor %}

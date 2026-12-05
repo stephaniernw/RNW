@@ -1,0 +1,125 @@
+<div class="rnw-event-travel-main">
+  <div class="page-width">
+    <div class="rnw-event-travel-sec">
+      <div class="rnw-event-travel-sec-col_left">
+        <h2 class="rnw-event-travel-sec-col_left-heading">{{section.settings.title}}</h2>
+
+        {% comment %}
+        <img src="{{section.settings.image | img_url:'master'}}" />
+        <h2>{{section.settings.ltitle}}</h2>
+        <div class="rt_event">
+          {{section.settings.ldesc}}
+        </div>
+        {% endcomment %}
+        
+    	<ul class="tabs">
+          {% for block in section.blocks %}
+    		<li class="tab-link{% if forloop.index == 1 %} current{% endif %}" data-tab="tab-{{ forloop.index }}">
+              <img src="{{block.settings.image | img_url:'master'}}" />
+            </li>
+          {% endfor %}
+    	</ul>
+        {% for block in section.blocks %}
+        	<div id="tab-{{ forloop.index }}" class="tab-content{% if forloop.index == 1 %} current{% endif %}">
+              <h2>{{block.settings.title}}</h2>
+              <div class="rt_event">
+                {{block.settings.desc}}
+              </div>
+        	</div>
+        {% endfor %}
+        
+      </div>
+      
+      <div class="rnw-event-travel-sec-col_right">
+        <div class="rnw-event-travel-sec-col_right-img">
+          <img src="{{section.settings.image1 | img_url:'master'}}" />
+        </div>
+        <div class="rnw-event-travel-sec-col_right-content">
+          <div class="rnw-event-travel-sec-col_right-sub-content">
+            {% comment %} <svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 16 18" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0.015625L1.42857 17.0156H0L8.57143 0.015625L10 0.015625Z" fill="#1FD31B"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M16 0.015625L7.42857 17.0156H6L14.5714 0.015625L16 0.015625Z" fill="#1FD31B"/>
+            </svg> {% endcomment %}
+            <h2>{{section.settings.rtitle}}</h2>
+          </div>
+          <div class="rt_event">
+            {{section.settings.rdesc}}
+          </div>
+        </div>
+                
+      </div>
+    </div>
+  </div>
+</div>
+                      
+{% schema %}
+  {
+    "name": "Event travel",
+    "settings": [
+      {
+    	"type": "text",  
+    	"id": "title",  
+    	"label": "Section heading"
+      },
+      {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Left column image"
+        },
+      {
+    	"type": "text",  
+    	"id": "ltitle",  
+    	"label": "Left Description title"
+      },
+      {
+          "type": "richtext",
+          "id": "ldesc",
+          "label": "Left column description"
+      },
+      {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Right column image"
+      },
+      {
+          "type": "text",  
+          "id": "rtitle",  
+          "label": "Right Column heading"
+      },
+      {
+          "type": "richtext",
+          "id": "rdesc",
+          "label": "Right column description"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Transportation type",
+        "type": "text",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Description"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Event travel",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,96 @@
+
+<div class="past-event-section">
+  <div class="page-width">
+    <div class="past-event_in">
+      <div class="past-event-banner">
+        <div class="past-event-content">
+          <h2>Past Events</h2>
+          <p>See here the results of past events and 
+  download the photos and videos of the races</p>
+        <div class="past-event-img-inner-wrapper">
+          <div class="past-event-img-inner owl-carousel">
+            {%- for block in section.blocks  -%}
+              <div class="item">
+                <img class="small--about" src="{{block.settings.img | img_url: 'master' }}" />
+                <div class="content_info_past-event">
+                  <h3>{{ block.settings.name }}</h3>
+                  <p>{{ block.settings.position }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+          
+          <div class="btn-past-events">
+            <a href="">See All Events</a>
+            <a href="">See results of all races</a>
+          </div>
+        </div>
+        
+          <div class="right-side-image">
+            <img src="{{ section.settings.rimg | img_url: 'master' }}" />
+              <div class="btn-wrp-past-events">
+                <div>
+                  <img src="{{ 'trophy.svg' | asset_url }}" />
+                  <a href="">Race Results</a>
+                </div>
+                <div>
+                  <img src="{{ 'camera.svg' | asset_url }}" />
+                  <a href="">Download videos and photos</a>
+                </div>
+             </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Past events",
+    "settings": [
+        {
+          "type": "image_picker",
+          "id": "rimg",
+          "label": "Image"
+        }
+    ],
+    "presets": [
+      {
+        "name": "Past events",
+        "category":"Image"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Name",
+            "default": "Trafford 10K"
+          },
+          {
+            "type": "text",
+            "id": "position",
+            "label": "Month",
+            "default": "March"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

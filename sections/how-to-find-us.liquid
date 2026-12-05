@@ -1,0 +1,80 @@
+<section id="about-how-to-fing-us">
+  <div class="page-width">
+    <div class="dflex_how_to_find">
+    <div class="content_wrap">
+      <h2 class="small--hide">How To Find Us:</h2>
+      <div class="rte">
+          {{ section.settings.desc }}
+      </div>
+
+      {% if section.settings.showsocial %}
+      <div class="rte contact-address">
+        <ul>
+          <li><img src="{{ 'phone_b.svg' | asset_url }}" /><span>{{ section.settings.mob }}</span></li>
+          <li><img src="{{ 'email_b.svg' | asset_url }}" /><span>{{ section.settings.email }}</span></li>
+          <li><img src="{{ 'address_b.svg' | asset_url }}" /><span>{{ section.settings.add }}</span></li>
+        </ul>
+        <div class="rte timing-info">
+          <b>Opening Hours:</b><br/>
+          <span>Monday</span>: Saturday: 9:30am - 5:30pm<br/>
+          <span>Sunday</span>: 10:00am - 4:00pm
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="iframe_contact">
+      <h2 class="medium-up--hide">How To Find Us:</h2>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2382.9441789841485!2d-2.2319914839317065!3d53.32635277997481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487a4d262adb24bf%3A0xd2cce02b200a657c!2sRun%20North%20West%20Wilmslow!5e0!3m2!1sen!2suk!4v1590347713611!5m2!1sen!2suk" width="100%" height="450" frameborder="0" style="border: 0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+    </div>
+  </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "How to find us",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showsocial",
+        "label": "Show social icons",
+        "default": true
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Description",
+        "default": "<p>Wilmslow</p> <p> Located opposite Everybody Leisure Centre and just two minutes walk from Wilmslow Leisure Centre, our Wilmslow store is perfectly situated just of the A34 bypass and easily accessible from the new Stockport relief road connecting Manchester Airport with the A6. <br/> <br/> With free parking outside the store there is also parking available free for two hours at Waitrose and ample public parking available throughout the town. </p>"
+      },
+      {
+        "type": "text",
+        "id": "mob",
+        "label": "Mobile",
+        "default": "01625 528887"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Email",
+        "default": "run@runnorthwest.co.uk"
+      },
+      {
+        "type": "text",
+        "id": "add",
+        "label": "Address",
+        "default": "2 St Ann's Parade, Wilmslow, SK9 1HG"
+      }
+    ],
+    "presets": [
+      {
+        "name": "How to find us"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

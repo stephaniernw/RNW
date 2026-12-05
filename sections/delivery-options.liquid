@@ -1,0 +1,66 @@
+<div class="delivery-options-wrapper">
+  <div class="page-width page-width--narrow page-content">
+    <div class="delivery-options-inner">
+      {% for block in section.blocks %}
+        <div class="block-info">
+          <h3>{{ block.settings.title }}</h3>
+          <label class="price_deliver">{{ block.settings.price }}</label>
+          <p>{{ block.settings.days }}</p>
+          <span>{{ block.settings.cond }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.desc %}
+      <div class="rteinfo">
+        {{ section.settings.desc }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Delivery Options",
+    "presets": [
+      {
+        "name": "Delivery Options"
+      }
+    ],
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Info",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "price",
+            "label": "Price"
+          },
+          {
+            "type": "text",
+            "id": "days",
+            "label": "Days"
+          },
+          {
+            "type": "text",
+            "id": "cond",
+            "label": "Condition"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

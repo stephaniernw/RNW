@@ -1,0 +1,86 @@
+<div class="rnw-prizes-bonus-main">
+  <div class="page-width">
+    <div class="rnw-prizes-bonus-section">
+      <div class="rnw-prizes-bonus-left-column">
+        <h2>{{ section.settings.head | newline_to_br }}</h2>
+        <div class="small--hide">
+          {{ section.settings.desc }}
+        </div>
+      </div>
+      
+      <div class="rnw-prizes-bonus-right-column">        
+        <ul class="bonus-table-heading small--hide">
+          <li>Additional Bonus</li>
+          <li>Male</li>
+          <li>Female</li>
+        </ul>
+        
+        <div class="bonus-table-content">
+          {% for block in section.blocks %}
+            <ul>
+              <li>{{ block.settings.amount }}</li>
+              <li class="sp">{{ block.settings.m }}</li>
+              <li class="sp">{{ block.settings.f }}</li>
+            </ul>
+          {% endfor %}
+        </div>
+        <div class="medium-up--hide rnw-prizes-bonus-left-column">
+          <div class="btm_add_strc_bonus_desc">
+          {{ section.settings.desc }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+{% schema %}
+  {
+    "name": "Event Bonus Structure",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "head",
+        "label": "Title",
+        "default": "Additional Time<br> Bonus Structure"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc",
+        "default": "<p><strong>For all 10K road races.<br></strong> Rewarded in addition to the winners<br> prizes and course record bonus</p>"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Info",
+        "type": "info",
+        "settings": [
+          {
+            "type": "text",
+            "id": "amount",
+            "label": "Amount"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "m",
+            "label": "Male value"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "f",
+            "label": "Female value"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Event Bonus Structure",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

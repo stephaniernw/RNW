@@ -1,0 +1,311 @@
+<form class="filter-form">
+{%- for filter in filters -%}
+  {%- capture filter_id -%}filter-{{ filter.label | handleize }}{%- endcapture -%}
+  {%- assign filter_index = forloop.index -%}
+
+  <div class="collection-sidebar__group--{{ filter_index }} {{ filter.label | handle }}_ele">
+    <div class="collection-sidebar__group">
+      <button
+          type="button"
+          class="collapsible-trigger collapsible-trigger-btn collapsible--auto-height{% unless collapsed %} is-open{% endunless %} tag-list__header"
+          aria-controls="{{ location }}-{{ filter_index }}{% if filter_id %}-{{ filter_id }}{% endif %}"
+          data-collapsible-id="{{ filter_id }}">
+          {{ filter.label | escape }}
+          {%- render 'collapsible-icons' -%}
+      </button>
+      <div
+      id="{{ location }}-{{ filter_index }}-{{ filter_id }}"
+      class="collapsible-content collapsible-content--sidebar{% unless collapsed %} is-open{% endunless %}"
+      data-collapsible-id="{{ filter_id }}"
+      {% unless collapsed %}style="height: auto;"{% endunless %}>
+        <div class="collapsible-content__inner">
+          {%- case filter.type -%}
+
+            {%- when 'list' or 'boolean' -%}
+              {%- case filter.presentation -%}
+                {%- when 'swatch' -%}
+                  {%- liquid
+                    assign filter_handle = filter.label | handle
+                    assign is_tag_filter = false
+                    if filter_handle == 'tag' or filter_handle == 'tags' or filter.param_name contains 'tag'
+                      assign is_tag_filter = true
+                    endif
+                  -%}
+
+                  <ul class="no-bullets tag-list">
+                  {%- for filter_value in filter.values -%}
+                    {%- liquid
+                      assign down_val = filter_value.value | downcase | strip
+                      assign down_label = filter_value.label | downcase | strip
+                    -%}
+
+                    {%- if is_tag_filter -%}
+                      {%- unless down_val contains 'colour_' or down_label contains 'colour_' -%}
+                        {%- continue -%}
+                      {%- endunless -%}
+                    {%- endif -%}
+
+                    {%- liquid
+                      assign display_label = filter_value.label
+                      if is_tag_filter
+                        assign display_label = display_label | remove: 'colour_' | remove: 'Colour_' | replace: '_', ' ' | capitalize
+                      endif
+
+                      assign clean_color_name = filter_value.label | remove: 'colour_' | remove: 'Colour_' | handle
+
+                      # --- COLOUR HASH CONFIGURATION ---
+                      assign color_hash = blank
+                      case clean_color_name
+                        when 'black'
+                          assign color_hash = '#000000'
+                        when 'blue'
+                          assign color_hash = '#0000FF'
+                        when 'green'
+                          assign color_hash = '#008000'
+                        when 'grey' or 'gray'
+                          assign color_hash = '#808080'
+                        when 'orange'
+                          assign color_hash = '#FFA500'
+                        when 'purple'
+                          assign color_hash = '#800080'
+                        when 'red'
+                          assign color_hash = '#FF0000'
+                        when 'white'
+                          assign color_hash = '#FFFFFF'
+                        when 'yellow'
+                          assign color_hash = '#FFFF00'
+                        when 'navy'
+                          assign color_hash = '#000080'
+                        when 'pink'
+                          assign color_hash = '#FFC0CB'
+                        when 'brown'
+                          assign color_hash = '#A52A2A'
+                        when 'cream'
+                          assign color_hash = '#FFF4E2'
+
+                          
+                      endcase
+
+                      # --- EXACT FILE FORMAT: ele_[tagname].png ---
+                      assign swatch_file_name = 'ele_' | append: clean_color_name | append: '.png'
+                      assign swatch_image_url = swatch_file_name | file_img_url: 'master' | prepend: 'https:' | split: '?' | first
+                    -%}
+
+                    <li class="tag tag--swatch {% if filter_value.active %}tag--active{% endif %} tag--show-label">
+                      <label for="tag-{{ filter_value.value | handle }}" class="tag__checkbox-wrapper text-label">
+                          <input
+                          id="tag-{{ filter_value.value | handle }}"
+                          type="checkbox"
+                          class="tag__input"
+                          name="{{ filter_value.param_name }}"
+                          value="{{ filter_value.value }}"
+                          {% if filter_value.active %}checked{% endif %}>
+
+                          <span
+                              class="color-swatch color-swatch--filter color-swatch--{{ clean_color_name }}"
+                              title="{{ display_label }}"
+                              style="{% if color_hash != blank %}background-color: {{ color_hash }};{% else %}background-image: url({{ swatch_image_url }}); background-size: cover;{% endif %}"
+                          >
+                              {{ display_label }}
+                          </span>
+                          <span class="tag__text">{{ display_label | escape }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                  </ul>
+
+                {%- when 'text' -%}
+                  {%- liquid
+                    assign is_color = false
+                    assign swatch_file_extension = 'png'
+                    if enable_color_swatches
+                        assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                        assign downcased_label = filter.label | downcase
+                        if downcased_label contains swatch_trigger
+                        assign is_color = true
+                        elsif swatch_trigger == 'color' and downcased_label contains 'colour'
+                        assign is_color = true
+                        endif
+                    endif
+
+                    assign filter_handle = filter.label | handle
+                    assign is_tag_filter = false
+                    if filter_handle == 'tag' or filter_handle == 'tags' or filter.param_name contains 'tag'
+                      assign is_tag_filter = true
+                    endif
+                  -%}
+
+                  <ul class="no-bullets tag-list">
+                  {%- assign tag_count = 0 -%}
+                  {%- for filter_value in filter.values -%}
+                    {%- liquid
+                      assign down_val = filter_value.value | downcase | strip
+                      assign down_label = filter_value.label | downcase | strip
+                    -%}
+                    
+                    {%- if is_tag_filter -%}
+                      {%- unless down_val contains 'colour_' or down_label contains 'colour_' -%}
+                        {%- continue -%}
+                      {%- endunless -%}
+                    {%- endif -%}
+
+                    {%- liquid
+                      assign filter_value_index = forloop.index
+
+                      assign display_label = filter_value.label
+                      if is_tag_filter
+                        assign display_label = display_label | remove: 'colour_' | remove: 'Colour_' | replace: '_', ' ' | capitalize
+                      endif
+
+                      assign clean_color_name = filter_value.label | remove: 'colour_' | remove: 'Colour_' | handle
+
+                      # --- COLOUR HASH CONFIGURATION ---
+                      assign color_hash = blank
+                      case clean_color_name
+                        when 'black'
+                          assign color_hash = '#000000'
+                        when 'blue'
+                          assign color_hash = '#0000FF'
+                        when 'green'
+                          assign color_hash = '#008000'
+                        when 'grey' or 'gray'
+                          assign color_hash = '#808080'
+                        when 'orange'
+                          assign color_hash = '#FFA500'
+                        when 'purple'
+                          assign color_hash = '#800080'
+                        when 'red'
+                          assign color_hash = '#FF0000'
+                        when 'white'
+                          assign color_hash = '#FFFFFF'
+                        when 'yellow'
+                          assign color_hash = '#FFFF00'
+                        when 'navy'
+                          assign color_hash = '#000080'
+                        when 'pink'
+                          assign color_hash = '#FFC0CB'
+                        when 'brown'
+                          assign color_hash = '#A52A2A'
+                        when 'cream'
+                          assign color_hash = '#FFF4E2'
+                      endcase
+
+                      assign swatch_file_name = 'ele_' | append: clean_color_name | append: '.png'
+                      assign swatch_image_url = swatch_file_name | file_img_url: 'master' | prepend: 'https:' | split: '?' | first
+
+                      if filter_value.count > 0
+                        assign tag_count = tag_count | plus: 1
+                      endif
+                    -%}
+
+                    <li class="tag{% if filter_value.active %} tag--active{% endif %}{% if is_color %} tag--swatch {% if section.settings.enable_swatch_labels %}tag--show-label{% endif %}{% endif %}{% if filter_value.count == 0 %} hide{% endif %}">
+                      <label id="tag-{{ filter_value.value | handle }}" class="tag__checkbox-wrapper text-label">
+                          <input
+                          for="tag-{{ filter_value.value | handle }}"
+                          type="checkbox"
+                          class="tag__input"
+                          name="{{ filter_value.param_name }}"
+                          value="{{ filter_value.value }}"
+                          {% if filter_value.active %}checked{% endif %}>
+                          {%- if is_color -%}
+                          <span
+                              class="color-swatch color-swatch--filter color-swatch--{{ clean_color_name }}"
+                              title="{{ display_label }}"
+                              style="{% if color_hash != blank %}background-color: {{ color_hash }};{% else %}background-image: url({{ swatch_image_url }}); background-size: cover;{% endif %}"
+                          >
+                              {{ display_label }}
+                          </span>
+                          <span class="tag__text">{{ display_label | escape }}</span>
+                          {%- else -%}
+                          <span class="tag__checkbox"></span>
+                          <span>
+                              <span class="tag__text">{{ display_label | replace: 'width_','' }}</span> ({{ filter_value.count }})
+                          </span>
+                          {%- endif -%}
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                  </ul>
+
+                  {%- if tag_count == 0 -%}
+                    {%- style -%}
+                        .collection-sidebar__group--{{ filter_index }} { display: none; }
+                    {%- endstyle -%}
+                  {%- endif -%}
+                {%- endcase -%}
+            {%- when 'price_range'-%}
+              {% liquid
+                assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+                assign uses_comma_decimals = false
+
+                if currencies_using_comma_decimals contains cart.currency.iso_code
+                    assign uses_comma_decimals = true
+                endif
+
+                assign filter_min_value = filter.min_value.value | money_without_currency | replace: ',', ''
+                assign filter_max_value = filter.max_value.value | money_without_currency | replace: ',', ''
+                assign filter_range_min = filter.range_min | money_without_currency | replace: ',', ''
+                assign filter_range_max = filter.range_max | money_without_currency | replace: ',', ''
+
+                if uses_comma_decimals
+                    if filter.min_value.value
+                    assign filter_min_value = filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    endif
+
+                    if filter.max_value.value
+                    assign filter_max_value = filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    endif
+
+                    assign filter_range_min = filter.range_min | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    assign filter_range_max = filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.'
+                endif
+              %}
+              <div
+              class="price-range"
+              data-min-value="{{ filter_min_value }}"
+              data-min-name="{{ filter.min_value.param_name }}"
+              data-min="{{ filter_range_min }}"
+              data-max-value="{{ filter_max_value }}"
+              data-max-name="{{ filter.max_value.param_name }}"
+              data-max="{{ filter_range_max }}">
+                <div class="price-range__display-wrapper">
+                  <span class="price-range__display-min">{{ filter_min_value }}</span>
+                  <span class="price-range__display-max">{{ filter_max_value }}</span>
+                </div>
+                <div class="price-range__slider-wrapper">
+                  <div class="price-range__slider"></div>
+                </div>
+                <input
+                  class="price-range__input price-range__input-min"
+                  name="{{ filter.min_value.param_name }}"
+                  value="{{ filter_min_value }}"
+                  readonly>
+                <input
+                  class="price-range__input price-range__input-max"
+                  name="{{ filter.max_value.param_name }}"
+                  value="{{ filter_max_value }}"
+                  readonly>
+              </div>
+          {%- endcase -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endfor -%}
+<input type="hidden" name="filter.v.availability" value="1" />
+</form>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Check if the availability filter parameter is missing from the URL
+    if (!urlParams.has('filter.v.availability')) {
+      urlParams.set('filter.v.availability', '1');
+      
+      // Build the new URL and reload the page with the parameter applied
+      const newUrl = window.location.pathname + '?' + urlParams.toString() + window.location.hash;
+      window.location.replace(newUrl);
+    }
+  });
+</script>

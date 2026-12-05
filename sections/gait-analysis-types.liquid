@@ -1,0 +1,91 @@
+<div class="rnw-gait-analysis">
+  <div class="page-width">
+    <div class="rnw-gait-analysis-section" id="gait-analysis-types">
+      <div class="rnw-gait-analysis-content-columns">
+        <h2>{{ section.settings.title }}</h2>
+        <div class="rnw-gait-analysis-content-column">
+          <div class="rnw-gait-analysis-content-left-column">
+            {{ section.settings.desc }}
+          </div>
+          <div class="rnw-gait-analysis-content-right-column">
+            <h2>{{ section.settings.ltitle }}</h2>
+
+            {% for block in section.blocks %}
+            <div class="rnw-gait-analysis-child-content-main">
+              <div class="rnw-gait-analysis-child-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10" fill="none">
+                  <path d="M2.14062 5.17171L5.55733 8.80469L12.1406 1.80469" stroke="#" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <span>{{ block.settings.title }}</span>
+              </div>
+              {{ block.settings.desc }}
+            </div>
+            {% endfor %}
+            {% unless section.settings.url == blank %}
+            <div class="rnw-gait-analysis-child-content-button">
+              <a href="{{ section.settings.url }}">BoOK NOW</a>
+            </div>
+            {% endunless %}
+          </div>
+        </div>     
+      </div>                    
+    </div>
+  </div>
+</div>
+
+
+              
+{% schema %}
+  {
+    "name": "Gait analysis types",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "title",
+        "label": "Title",
+        "default": "<p>We provide an <span>In-Store</span> or <span>Online</span> Gait Analysis</p>"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc",
+        "default": "<p><b>Gait analysis is very important</b> as it will reduce your risk of common running injuries. Most runners will present after a short 30 second treadmill analysis as either needing a support or neutral running shoe. Our experienced team will then advise you on which shoes will work best for you. Additionally the fit and feel of a shoe is crucial which is why trying shoes on is so important in finding the right match for you. Our team is made up of experienced runners who compete at various levels but all have one thing in common, a love and passion for running and a desire to contribute and improve the local running community, encouraging many first time runners through our events and retail store. We offer an extensive range of running trainers, performance clothing and accessories with complimentary gait analysis available to help you pick out the best running shoe for your needs.</p>"
+      },
+      {
+        "type": "text",
+        "id": "ltitle",
+        "label": "Left Column Title",
+        "default": "In store"
+      },
+      {
+        "type": "url",
+        "id": "url",
+        "label": "Left Column Button URL"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Info",
+        "type":"Text",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Desc"
+          }          
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Gait analysis types",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

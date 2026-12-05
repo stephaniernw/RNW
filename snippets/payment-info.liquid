@@ -1,0 +1,118 @@
+<div class="payment_icon_wrapper pay">
+  {% comment %}
+  <div class="klarna_product">
+    <div class="klarna_calculations">
+      <p>Make 3 payments of <span class="dynamic_financers">{{current_variant.price | divided_by: 3 | money}}</span>
+        <br/><span><b><a href="/pages/klarna-faq" target="_blank">Learn more.</a> </b>
+        </span>
+      </p>
+    </div>
+    <div class="klarna_logo">
+      <img src="{{'klarna.svg' | asset_url}}">
+    </div>
+  </div>
+  {% endcomment %}
+  <div class="klarna_product_info">
+  <!-- Placement v2 -->
+<klarna-placement
+  data-key="credit-promotion-badge"
+  data-locale="en-GB"
+  data-purchase-amount="{{ current_variant.price }}"
+></klarna-placement>
+<!-- end Placement -->
+  </div>
+  <div class="klarna_product clearpay-info">
+    <div class="klarna_calculations">
+      <p>Make 4 payments of <span class="dynamic_financers_clear">{{current_variant.price | divided_by: 4 | money}}</span>
+      <br/><span><b><a href="javascript:void(0);" class="togglemodalclearpay">Learn more.</a> </b></p>
+    </div>
+    <div class="klarna_logo togglemodalclearpay">
+      <img src="{{ 'clearpay.svg' | asset_url}}">
+    </div>
+  </div>
+</div>
+        
+<div class="product_meta_info">
+
+  {% unless product.metafields.custom.function.value == blank %}
+  <div class="innner_meta_item">
+    <div class="innner_meta_item_head">
+      <svg xmlns="http://www.w3.org/2000/svg" width="25" height="27" viewBox="0 0 25 27" fill="none">
+        <path d="M21.1668 6.36511C20.0094 5.62015 18.5003 5.66946 17.4179 6.52006C15.7974 7.79357 15.4962 10.1875 15.4962 10.1875C15.2767 11.94 15.5642 13.691 15.7308 14.4917C15.8287 14.9621 15.8878 15.4401 15.8966 15.9205C15.9104 16.6729 15.8523 17.4135 15.7682 18.068L15.4461 19.8917L15.4409 19.8902C14.2798 24.1933 16.6532 25.2107 17.2098 25.2484C19.4455 25.5283 20.4656 23.5205 20.824 22.5511C20.9461 22.2206 21.0724 21.8916 21.2035 21.5647L21.1982 21.5631L21.8986 19.8494C25.381 10.8176 22.9803 7.53243 21.1668 6.36511Z" stroke="#1A1A1A" stroke-width="2" stroke-miterlimit="10"/>
+        <path d="M10.2465 16.4968C10.1958 16.2806 10.1612 16.1947 10.0907 15.9143L10.0858 15.916L9.71621 14.0981C9.54565 13.0001 9.42582 11.666 9.63432 10.51C9.76803 9.70111 9.9865 7.93509 9.71785 6.18497C9.71785 6.18497 9.34956 3.79443 7.75043 2.5731C6.68238 1.75735 5.23061 1.75998 4.14305 2.54706C2.43888 3.7804 0.240305 7.1581 3.88414 16.0962L4.61364 17.7908L4.60858 17.7926C4.74542 18.116 4.87753 18.4416 5.00578 18.7688C5.38213 19.7287 6.42845 21.7072 8.56761 21.3494C8.56761 21.3494 11.2189 20.8874 10.2465 16.4968Z" stroke="#1A1A1A" stroke-width="2" stroke-miterlimit="10"/>
+      </svg>
+      <span>Function</span>
+    </div>
+    <div class="innner_meta_item_value">
+      <span>{{ product.metafields.custom.function.value }}</span>
+    </div>
+  </div>
+  {% endunless %}
+          
+  {% unless product.metafields.custom.terrain.value == blank %}
+  <div class="innner_meta_item">
+    <div class="innner_meta_item_head">
+      <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20" fill="none">
+        <path d="M11.3134 1.19434L1.5863 18.0388H11.6789L16.3597 9.93301L11.3134 1.19434Z" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.8389 5.63965L11.6781 18.04H25.9997L18.8389 5.63965Z" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.77661 5.5797C8.55593 3.9719 7.17678 2.7334 5.50835 2.7334C3.68633 2.7334 2.20929 4.21044 2.20929 6.03246C2.20929 7.85449 3.68633 9.33153 5.50835 9.33153C5.93204 9.33153 6.33707 9.25166 6.70921 9.10616" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Terrain</span>
+    </div>
+    <div class="innner_meta_item_value">
+      <span>{{ product.metafields.custom.terrain.value }}</span>
+    </div>
+  </div>          
+  {% endunless %}
+          
+  {% unless product.metafields.custom.support.value == blank %}
+  <div class="innner_meta_item">
+    <div class="innner_meta_item_head">
+      <svg xmlns="http://www.w3.org/2000/svg" width="25" height="27" viewBox="0 0 25 27" fill="none">
+        <path d="M2.21368 25.3477C3.02912 22.3118 7.44335 8.82196 17.9027 6.10254" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3.25961 22.218L1.58612 14.6873C1.58612 14.6873 3.74772 11.2706 4.72392 10.5036C5.70012 9.73658 6.32768 10.8522 6.32768 10.8522" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.6273 13.3584C11.6273 13.3584 15.4624 13.4979 15.6018 13.5676C15.7413 13.6373 16.8569 11.1968 21.8077 8.2682C28.2099 4.481 19.4369 -1.70303 10.3024 4.57257C7.52644 6.47973 5.9095 9.03522 6.32787 10.8482" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.8813 13.8418L13.8575 15.585L12.1143 17.1191L9.39484 16.9099" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3.25903 22.2093L9.39517 20.6056L10.72 19.0018L10.0925 17.1191" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Support</span>
+    </div>
+    <div class="innner_meta_item_value">
+      <span>{{ product.metafields.custom.support.value }}</span>
+    </div>
+  </div>
+  {% endunless %}
+</div>
+<style>
+  .klarna_product {
+    border: 1px solid #eae7e4;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    margin-bottom: 15px;
+  }
+  .klarna_calculations p {
+    margin: 0;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #000000;
+  }
+  .klarna_logo {
+    display: flex;
+  }
+  .klarna_product p,
+  .klarna_product p a {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #000000;
+  }  
+  body .product-form__buttons {
+      max-width: 100%;
+  }
+</style>
+

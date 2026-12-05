@@ -1,0 +1,130 @@
+{% comment %}
+  Accepts arguments:
+  - launch_date: String (Format: "YYYY-MM-DDTHH:mm:ss")
+  - heading: String (Optional)
+  - subheading: String (Optional)
+  - expiry_message: String (Optional)
+{% endcomment %}
+
+{%- liquid
+  assign target_date = launch_date | default: '2026-07-09T00:01:00'
+  assign final_heading = heading | default: 'Something big is coming...'
+  assign final_subheading = subheading | default: 'Our next collection drops soon.'
+  assign final_expiry_message = expiry_message | default: 'We are now LIVE! Refresh to shop.'
+-%}
+
+<div class="custom-snippet-countdown" data-launch-date="{{ target_date }}">
+  <div class="countdown-wrap">
+    
+    {%- if final_heading != blank -%}
+      <h3 class="countdown-main-title">Launches In</h3>
+    {%- endif -%}
+{% comment %} 
+    {%- if final_subheading != blank -%}
+      <p class="countdown-sub-title">{{ final_subheading }}</p>
+    {%- endif -%} {% endcomment %}
+
+    <div class="countdown-display-board">
+      <div class="countdown-time-unit">
+        <span class="countdown-digits" data-days>00</span>
+        <span class="countdown-unit-lbl">Days</span>
+      </div>
+      <div class="countdown-unit-separator">:</div>
+      <div class="countdown-time-unit">
+        <span class="countdown-digits" data-hours>00</span>
+        <span class="countdown-unit-lbl">Hrs</span>
+      </div>
+      <div class="countdown-unit-separator">:</div>
+      <div class="countdown-time-unit">
+        <span class="countdown-digits" data-minutes>00</span>
+        <span class="countdown-unit-lbl">Mins</span>
+      </div>
+      <div class="countdown-unit-separator">:</div>
+      <div class="countdown-time-unit">
+        <span class="countdown-digits" data-seconds>00</span>
+        <span class="countdown-unit-lbl">Secs</span>
+      </div>
+    </div>
+
+    <div class="countdown-finished-notice snippet-hide">
+      {{ final_expiry_message }}
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .custom-snippet-countdown { width: 100%; text-align: center; padding: 20px 0; }
+  .countdown-wrap { max-width: 500px; margin: 0 auto; }
+  .countdown-main-title { margin: 0 0 12px 0;
+color: #272727;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  padding-left: 0;
+  text-transform: inherit;
+  text-align: left;
+}
+  .countdown-sub-title { margin: 0 0 20px 0; font-size: 1rem; opacity: 0.8; }
+  .countdown-display-board { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: monospace; }
+  .countdown-time-unit { display: flex; align-items: center; min-width: 50px; gap: 4px; }
+  .countdown-digits { font-size: 1rem; font-weight: 600; line-height: 1; }
+  .countdown-unit-lbl { font-size: 0.75rem; text-transform: uppercase; margin-top: 4px; opacity: 0.7; }
+  .countdown-unit-separator { font-size: 1rem; font-weight: 400; line-height: 1; }
+  .countdown-finished-notice { font-size: 1.2rem; font-weight: 600; }
+  .custom-snippet-countdown .snippet-hide { display: none !important; }
+  .custom-snippet-countdown {
+  margin-top: 20px;
+}
+  @media screen and (max-width: 480px) {
+    .countdown-digits { font-size: 1rem; }
+    .countdown-unit-separator { font-size: 1.4rem; }
+    .countdown-time-unit { min-width: 35px; }
+  }
+</style>
+
+<script>
+  if (!customElements.get('snippet-countdown-processed')) {
+    class SnippetCountdown {
+      constructor(el) {
+        this.el = el;
+        this.targetTime = new Date(el.dataset.launchDate).getTime();
+        if (isNaN(this.targetTime)) return;
+
+        this.dom = {
+          d: el.querySelector('[data-days]'),
+          h: el.querySelector('[data-hours]'),
+          m: el.querySelector('[data-minutes]'),
+          s: el.querySelector('[data-seconds]'),
+          board: el.querySelector('.countdown-display-board'),
+          notice: el.querySelector('.countdown-finished-notice')
+        };
+        this.start();
+      }
+      start() {
+        this.tick();
+        this.updater = setInterval(() => this.tick(), 1000);
+      }
+      tick() {
+        const diff = this.targetTime - new Date().getTime();
+        if (diff < 0) {
+          clearInterval(this.updater);
+          this.dom.board.classList.add('snippet-hide');
+          this.dom.notice.classList.remove('snippet-hide');
+          return;
+        }
+        this.dom.d.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        this.dom.h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        this.dom.m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        this.dom.s.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+    }
+    
+    document.querySelectorAll('.custom-snippet-countdown').forEach(el => new SnippetCountdown(el));
+    // Register global flag to prevent duplication scripts running if snippet loaded multiple times
+    const dummy = document.createElement('div');
+    dummy.id = 'snippet-countdown-processed';
+    document.body.appendChild(dummy);
+  }
+</script>

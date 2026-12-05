@@ -1,0 +1,62 @@
+<div class="image-list-wrapper{% if section.settings.five %} five_per_row{% endif %}">
+  <div class="page-width page-width--narrow">
+    {% if section.settings.desc %}
+      <div class="image-list-rte">
+        {{ section.settings.desc }}
+      </div>
+    {% endif %}
+    <div class="image-list-inner">
+      {% for block in section.blocks %}
+        <div class="image-list-inner-content">
+          <img src="{{ block.settings.img | img_url: 'master' }}" />
+          {% if block.settings.title != blank %}
+            <div class="image-list-title">
+              <h3>{{ block.settings.title }}</h3>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Image list",
+    "presets": [
+      {
+        "name": "Image list"
+      }
+    ],
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc"
+      },
+      {
+        "type": "checkbox",
+        "id": "five",
+        "label": "Five images per row"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Image",
+        "type": "image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

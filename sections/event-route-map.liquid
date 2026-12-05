@@ -1,0 +1,193 @@
+<section class="route-map" {% if section.settings.bg %}style="background-color: {{ section.settings.bg }};"{% endif %}>
+  <div class="page-width">
+    <div class="route-map-inner">
+      <div class="route-map-image">
+
+      <div class="titlezip medium-up--hide">
+      <h3>
+        <p class="location_label">LOCATION</p>
+        <span>{{ section.settings.eimgtitle }}</span>
+      </h3>
+      {% if section.settings.eimgzip != blank %}
+        <p class="zipcode">{{ section.settings.eimgzip }}</p>
+      {% endif %}
+      </div>
+      <div class="rte medium-up--hide">
+        {{ section.settings.eimgaddress }}
+      </div>
+      <div id="demo-test-gallery" class="demo-gallery" data-pswp-uid="1">
+        <div class="container">
+          <a  href="{{ section.settings.img | img_url: 'master' }}" data-size="1600x1068" data-med="{{ section.settings.img | img_url: 'master' }}" data-med-size="1024x683">
+            <img src="{{ section.settings.img | img_url: '800x' }}" alt="">
+            <img src="{{ 'zoom-in-line-icon.svg' | asset_url }}" class="zoom_img" />
+          </a>   
+        </div>
+      </div>
+        <!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <!-- Background of PhotoSwipe. 
+         It's a separate element as animating opacity is faster than rgba(). -->
+    <div class="pswp__bg"></div>
+
+    <!-- Slides wrapper with overflow:hidden. -->
+    <div class="pswp__scroll-wrap">
+
+        <!-- Container that holds slides. 
+            PhotoSwipe keeps only 3 of them in the DOM to save memory.
+            Don't modify these 3 pswp__item elements, data is added later on. -->
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                <!--  Controls are self-explanatory. Order can be changed. -->
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div> 
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+      </div>
+      <div class="route-map-info">
+        <div class="eimg-content">
+          <div class="titlezip small--hide">
+          <h3>
+            <p class="location_label">LOCATION</p>
+            <span>{{ section.settings.eimgtitle }}</span>
+          </h3>
+          {% if section.settings.eimgzip != blank %}
+            <p class="zipcode">{{ section.settings.eimgzip }}</p>
+          {% endif %}
+          </div>
+          <div class="rte small--hide">
+            {{ section.settings.eimgaddress }}
+          </div>
+          <div class="features_race">
+            <ul>
+              {%- for block in section.blocks  -%}
+                <li class="container-img-txt">
+                  <img src="{{ block.settings.simg | img_url: 'master' }}" />
+                  <span>{{ block.settings.stitle }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+          <h4>Elevation Profile</h4>
+            {% if section.settings.eimgsvg != blank %}
+              <img src="{{ section.settings.eimgsvg }}" />
+            {% else %}
+              <img src="{{ section.settings.eimg | img_url: 'master' }}" />
+            {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Event route map",
+    "settings": [
+      {
+        "type": "color",
+        "id": "bg",
+        "label": "Background color"
+      },
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Route Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "eimg",
+        "label": "Elevation Profile Image"
+      },
+      {
+        "type": "text",
+        "id": "eimgtitle",
+        "label": "Elevation Profile Title"
+      },
+      {
+        "type": "text",
+        "id": "eimgzip",
+        "label": "Elevation Profile Zip Code",
+        "default": "WA16 9EU"
+      },
+      {
+        "type": "richtext",
+        "id": "eimgaddress",
+        "label": "Elevation Profile Adress"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Event route map"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Marker info",
+        "type": "text",
+        "settings": [
+            {
+            "type": "image_picker",
+            "id": "simg",
+            "label": "SVG Image"
+            },
+            {
+              "type": "text",
+              "id": "stitle",
+              "label": "Title"
+            }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

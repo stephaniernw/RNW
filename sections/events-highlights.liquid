@@ -1,0 +1,48 @@
+<section class="highlights-closingdate-wrapper">
+  <div class="page-width">
+    <div class="highlights-closingdate">
+      <div class="highlights">
+      <ul class="highlights-wrapper owl-carousel">
+        {%- for block in section.blocks  -%}
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none">
+            <path d="M0.890625 3.75245L4.4021 7.00147L10.6133 0.999023" stroke="#1FD31B" stroke-linecap="square"/>
+          </svg>
+          <span>{{ block.settings.desc }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Events highlights",
+    "presets": [
+      {
+        "name": "Events highlights"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Highlights",
+        "type": "text",
+        "settings": [
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Description"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

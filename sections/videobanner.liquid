@@ -1,0 +1,129 @@
+<div class="videobanner-wrapper{% if section.settings.showd %} small--hide{% endif %}">
+
+    <div class="{%if section.settings.cont %}page-width{% endif %} wrp_b ">
+    {% if section.settings.vd1 != blank or section.settings.img1 != blank %}
+      <div class="video_desktop_wrapper small--hide">
+        {% unless section.settings.vd1 == blank %}
+        {{ section.settings.vd1 | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'videovideo', width: '100%', id: 'vid', playsinline: true }}
+        {% else %}
+          <img src="{{ section.settings.img1 | img_url: 'master' }}" />
+        {% endunless %}
+      </div>
+      {% assign mvidep = section.settings.vd1 %}
+      {% unless section.settings.vd2 == blank %}
+        {% assign mvidep = section.settings.vd2 %}
+      {% endunless %}
+
+      {% assign mimg = section.settings.img1 %}
+      {% unless section.settings.img2 == blank %}
+        {% assign mimg = section.settings.img2 %}
+      {% endunless %}
+
+      <div class="video_desktop_wrapper medium-up--hide">
+        {% unless mvidep == blank %}
+        {{ mvidep | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'videovideo', width: '100%', playsinline: true }}
+        {% else %}
+                    <img src="{{ mimg | img_url: 'master' }}" />
+        {% endunless %}
+      </div>
+    {% endif %}
+    
+    {%- if section.settings.button_label_1 != blank -%}
+       <a href="{{ section.settings.button_link_1 }}" class="coverthebox"></a>
+    {% endif %}
+    <div class="page-width">
+      <div class="videocontent">
+        <div class="top_video_content">
+        {% if section.settings.heading != blank %}
+          <h2 class="banner__heading inline-richtext">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% unless section.settings.button_label_1 == blank %}
+          <div class="hero__link">
+            <a href="{{ section.settings.button_link_1 }}" class="btn btn--inverse">{{ section.settings.button_label_1 }}</a>
+          </div>
+        {% endunless %}
+        </div>
+      </div>
+    </div>
+    </div>
+</div>
+
+{% if section.settings.video != blank or section.settings.videom != blank %}
+  <button style="visibility: hidden;height: 0; width: 0;overflow: hidden;padding: 0;" id="videobuttonclick">Play</button>
+{% endif %}
+
+<script>
+  $('#videobuttonclick').click(function() {
+    document.querySelector('.videovideo').play();
+  });
+  
+  $(document).ready(function() {
+    setTimeout(function() {      
+      $('#videobuttonclick').click();
+    },1500)
+  });
+
+  window.addEventListener('scroll', () => {
+	document.querySelector('.videovideo').play();
+  })
+</script>
+
+{% schema %}
+  {
+    "name": "Video Banner",
+    "presets": [
+      {
+       "name": "Video Banner"
+      }
+    ],
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showd",
+        "label": "Show desktop only"
+      },
+      {
+        "type": "checkbox",
+        "id": "cont",
+        "label": "Container?"
+      },
+      {
+        "type": "image_picker",
+        "id": "img1",
+        "label": "Desktop image",
+        "info": "Priority lower than video"
+      },
+      {
+        "type": "image_picker",
+        "id": "img2",
+        "label": "Mobile image",
+        "info": "Priority lower than video"
+      },
+      {
+        "type": "video",
+        "id": "vd1",
+        "label": "Desktop video"
+      },
+      {
+        "type": "video",
+        "id": "vd2",
+        "label": "Mobile video"
+      },
+      {
+        "type": "richtext",
+        "id": "heading",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "button_label_1",
+        "label": "Button text"
+      },
+      {
+        "type": "url",
+        "id": "button_link_1",
+        "label": "URL"
+      }
+    ]
+  }
+{% endschema %}

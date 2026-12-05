@@ -1,0 +1,88 @@
+<div class="rnw-gait-analysis gait-banner">
+  <div class="page-width">
+    <div class="rnw-gait-analysis-section">
+      <div class="rnw-gait-analysis-section-top-content">
+        <span>{{ section.settings.stitle }}</span>
+        <h2 {% unless section.settings.txt == blank %}class="btmt"{% endunless %}>{{ section.settings.title }}</h2>
+        {% if section.settings.txt != blank %}
+          <div class="subtext_wrp_gait_analysis">
+            {{ section.settings.txt }}
+          </div>
+        {% endif %}
+        <div class="rnw-gait-analysis-section-button">
+          {% unless section.settings.url1 == blank %}
+          <div class="rnw-gait-analysis-section-button front-btn">
+            <a href="{{ section.settings.url1 }}">BoOK NOW IN-STORE</a>
+          </div>
+          {% endunless %}
+          {% unless section.settings.url2 == blank %}
+          <div class="rnw-gait-analysis-section-button">
+            <a href="{{ section.settings.url2 }}">ONLINE INSTRUCTIONS</a>
+          </div>
+          {% endunless %}
+        </div>
+      </div>
+      <div class="rnw-gait-analysis-upper-images">
+        <div class="rnw-gait-analysis-upper-image">
+          <img src="{{ section.settings.img1 | img_url: 'master' }}"/>
+        </div>
+        <div class="rnw-gait-analysis-upper-image analysis-upper-image">
+          <img src="{{ section.settings.img2 | img_url: 'master' }}"/>
+        </div>
+      </div>                    
+    </div>
+  </div>
+</div>
+
+
+              
+{% schema %}
+  {
+    "name": "Gait analysis banner",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default":"free gait analysis"
+      },
+      {
+        "type": "text",
+        "id": "stitle",
+        "label": "Subtitle",
+        "default": "At Run North West we offer"
+      },
+      {
+        "type": "text",
+        "id": "txt",
+        "label": "Text"
+      },
+      {
+        "type": "image_picker",
+        "id": "img1",
+        "label": "Image 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "img2",
+        "label": "Image 2"
+      },
+      {
+        "type": "url",
+        "id": "url1",
+        "label": "In store URL"
+      },
+      {
+        "type": "url",
+        "id": "url2",
+        "label": "Online instructions URL"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Gait analysis banner",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

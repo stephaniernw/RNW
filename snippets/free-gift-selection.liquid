@@ -1,0 +1,202 @@
+{%- assign free_products = product.metafields.custom.free_products.value -%}
+{%- assign comp_product = product.metafields.custom.complementary_product.value -%}
+
+{%- if free_products != blank -%}
+<style>
+  {% comment %} .free-gift-container { border: 1px solid #e8e8e1; padding: 20px; margin: 20px 0; border-radius: 8px; background: #fafafa; } {% endcomment %}
+  .bonus-box { background: #f4f9f4; border: 1px solid #c6e3c6; padding: 12px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
+  .gift-card { 
+    display: flex; align-items: center; gap: 15px; background: #fff; padding: 12px; 
+    border: 1px solid #e8e8e1; cursor: pointer; transition: all 0.2s ease; margin-bottom: 10px;
+  }
+  .gift-card.is-selected { border-color: #000; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .gift-card input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+  .gift-image img { width: 50px; height: 50px; object-fit: cover;  }
+  .gift-checkmark { width: 20px; height: 20px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .bonus-checkmark, .gift-card.is-selected .gift-checkmark { border-color: #000; background: #000; }
+  .bonus-checkmark:after, .gift-card.is-selected .gift-checkmark:after { content: ''; width: 5px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-bottom: 2px; }
+  .section-label { font-size: 11px; font-weight: 500; text-transform: uppercase; color: #666; margin-bottom: 8px; display: block; }
+  .btn--disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  .free-gift-list .gift-checkmark {
+  margin-left: auto;
+}
+.gift-details p {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+</style>
+
+<div class="free-gift-container">
+  
+  {%- if comp_product != blank and comp_product.available -%}
+    <!-- Complementary Product (Only shows if in stock) -->
+    <span class="section-label">Complimentary water bottle</span>
+    <div class="bonus-box">
+      <div class="gift-checkmark bonus-checkmark"></div>
+      <div class="gift-image">
+        <img src="{{ comp_product.featured_image | img_url: '100x100' }}" alt="{{ comp_product.title }}">
+      </div>
+      <div class="gift-details">
+        <p style="margin:0;">{{ comp_product.title }}</p>
+        <small>Automatically added to your order</small>
+        <input type="hidden" id="complementary-variant-id" value="{{ comp_product.selected_or_first_available_variant.id }}">
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- User Selection List (Only shows in-stock items) -->
+  <span class="section-label">Choose your complimentary flavour</span>
+  <div class="free-gift-list">
+    {%- assign first_visible = true -%}
+    {%- for gift in free_products -%}
+      {%- if gift.available -%}
+        <label class="gift-card {% if first_visible %}is-selected{% endif %}">
+          <input type="radio" name="free-gift-radio" value="selected" 
+                 {% if first_visible %}checked{% endif %}
+                 onchange="updateSelectionUI(this)">
+          
+          <div class="gift-image">
+            <img src="{{ gift.featured_image | img_url: '100x100' }}" alt="{{ gift.title }}">
+          </div>
+
+          <div class="gift-details">
+            <p style="margin:0;">{{ gift.title }}</p>
+            {%- if gift.variants.size > 1 -%}
+              <select class="gift-variant-selector" style="width: 100%; margin-top: 5px; padding: 2px; font-size: 12px;">
+                {%- for variant in gift.variants -%}
+                  {%- if variant.available -%}
+                    <option value="{{ variant.id }}">{{ variant.title }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+            {%- else -%}
+              <input type="hidden" class="gift-variant-selector" value="{{ gift.selected_or_first_available_variant.id }}">
+            {%- endif -%}
+          </div>
+          <div class="gift-checkmark"></div>
+        </label>
+        {%- assign first_visible = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- if product.available -%}
+    <button type="button" id="add-bundle-offer" class="btn btn--full" style="margin-top: 15px;">
+      Add to basket
+    </button>
+  {%- else -%}
+    <button type="button" class="btn btn--full btn--disabled" style="margin-top: 15px;" disabled>
+      Out of stock
+    </button>
+  {%- endif -%}
+</div>
+
+<script>
+  function updateSelectionUI(radio) {
+    document.querySelectorAll('.gift-card').forEach(card => card.classList.remove('is-selected'));
+    if(radio.checked) radio.closest('.gift-card').classList.add('is-selected');
+  }
+</script>
+{%- endif -%}
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const bundleBtn = document.getElementById('add-bundle-offer');
+
+  if (bundleBtn) {
+    bundleBtn.addEventListener('click', async function(e) {
+      e.preventDefault();
+
+      const selectedRadio = document.querySelector('input[name="free-gift-radio"]:checked');
+      if (!selectedRadio) return;
+
+      const giftRow = selectedRadio.closest('.gift-card');
+      const giftVariantId = parseInt(giftRow.querySelector('.gift-variant-selector').value);
+      
+      const compInput = document.getElementById('complementary-variant-id');
+      const compVariantId = compInput ? parseInt(compInput.value) : null;
+      
+      // Get the main product ID from the Impulse form
+      const mainProductForm = document.querySelector('form[action="/cart/add"]');
+      const mainVariantId = parseInt(mainProductForm.querySelector('[name="id"]').value);
+
+      bundleBtn.innerText = "Adding...";
+      bundleBtn.disabled = true;
+
+      try {
+        const cartResponse = await fetch(window.Shopify.routes.root + 'cart.js');
+        const cart = await cartResponse.json();
+        const isInCart = (id) => cart.items.some(item => item.variant_id === id);
+
+        let itemsToAdd = [];
+
+        // Build list based on inventory and cart state
+        if (!isInCart(mainVariantId)) itemsToAdd.push({ id: mainVariantId, quantity: 1 });
+        if (compVariantId && !isInCart(compVariantId)) itemsToAdd.push({ id: compVariantId, quantity: 1 });
+        if (!isInCart(giftVariantId)) itemsToAdd.push({ id: giftVariantId, quantity: 1 });
+
+        if (itemsToAdd.length > 0) {
+          const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: itemsToAdd })
+          });
+          if (!response.ok) throw new Error('Stock issue');
+        }
+
+        // Refresh Impulse Drawer
+        document.dispatchEvent(new CustomEvent('cart:build'));
+        document.dispatchEvent(new CustomEvent('ajaxProduct:added'));
+
+      } catch (error) {
+        console.error('Bundle Error:', error);
+        alert('Some items are no longer available.');
+      } finally {
+        bundleBtn.innerText = "Add to basket";
+        bundleBtn.disabled = false;
+      }
+    });
+  }
+});
+
+document.addEventListener('click', function(e) {
+  const removeBtn = e.target.closest('.cart__remove a');
+  
+  if (removeBtn) {
+    e.preventDefault();
+    
+    // 1. Get the URL and convert it to a .js endpoint
+    let url = removeBtn.getAttribute('href');
+    if (!url.includes('.js')) {
+      url = url.replace('/cart/change', '/cart/change.js');
+    }
+
+    fetch(url, {
+      method: 'GET', // Or POST, Shopify handles both for change.js
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      }
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Network response was not ok');
+      return response.json();
+    })
+    .then(cart => {
+      // 2. Trigger Impulse's internal events to refresh the drawer UI
+      document.dispatchEvent(new CustomEvent('cart:build'));
+      
+      // Optional: If the theme uses a specific 'updated' event
+      document.dispatchEvent(new CustomEvent('ajaxProduct:added')); 
+    })
+    .catch(error => {
+      console.error('Error removing item:', error);
+    });
+  }
+});
+</script>
+

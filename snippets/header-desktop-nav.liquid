@@ -1,0 +1,257 @@
+{%- liquid
+  unless limit
+    assign limit = main_menu.links.size
+  endunless
+  unless offset
+    assign offset = 0
+  endunless
+-%}
+
+<ul
+  class="site-nav site-navigation small--hide"
+>
+  {%- for link in main_menu.links limit: limit offset: offset -%}
+    {%- liquid
+      assign has_dropdown = false
+      assign is_megamenu = false
+      assign linkhandle = link.title | handle
+      if link.links != blank
+        assign has_dropdown = true
+        if link.levels > 1 or linkhandle == 'brands'
+          assign is_megamenu = true
+        endif
+      endif
+    -%}
+
+    <li class="site-nav__item site-nav__expanded-item{% if has_dropdown %} site-nav--has-dropdown{% endif %}{% if is_megamenu %} site-nav--is-megamenu{% endif %} link-handle-{{ link.title | handle }}">
+      {% if is_megamenu or has_dropdown %}
+        <details
+          data-hover="{{ hover_menu }}"
+          id="site-nav-item--{{ forloop.index }}"
+          class="site-nav__details"
+        >
+          <summary
+            data-link="{{ link.url }}"
+            aria-expanded="false"
+            aria-controls="site-nav-item--{{ forloop.index }}"
+            class="site-nav__link site-nav__link--underline{% if has_dropdown %} site-nav__link--has-dropdown{% endif %}{% if link.active %} active_link{% endif %}"
+          >
+            {{ link.title }} 
+            {% comment %}<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon--wide icon-chevron-down" viewBox="0 0 28 16"><path d="m1.57 1.59 12.76 12.77L27.1 1.59" stroke-width="2" stroke="#000" fill="none"/></svg>{% endcomment %}
+          </summary>
+      {% else %}
+        <a
+          href="{{ link.url }}"
+          class="site-nav__link site-nav__link--underline{% if has_dropdown %} site-nav__link--has-dropdown{% endif %}"
+        >
+          {{ link.title }}
+        </a>
+      {% endif %}
+        {%- if is_megamenu -%}
+          {%- assign previous_column_type = '' -%}
+          {%- assign animation_column = 1 -%}
+
+                    {% assign mimg1 = '' %}
+                    {% assign mimg2 = '' %}
+                    {% assign mimg1URL = 'javascript:void(0);' %}
+                    {% assign mimg2URL = 'javascript:void(0);' %}
+                    {% assign linkhandle = link.title | handle %}
+                    {% for block in section.blocks %}
+                      {% if block.settings.parent_menu %}
+                      {% assign texthandle = block.settings.parent_menu_t | handle %}
+                      {% if linkhandle == texthandle %}
+                        {% if block.settings.img1 != blank %}
+                          {% assign mimg1 = block.settings.img1 | img_url: 'master' %}
+                          {% unless block.settings.url1 == blank %}
+                            {% assign mimg1URL = block.settings.url1 %}
+                          {% endunless %}
+                        {% endif %}
+                        
+                        {% if block.settings.img2 != blank %}
+                          {% assign mimg2 = block.settings.img2 | img_url: 'master' %}
+                          {% unless block.settings.url2 == blank %}
+                            {% assign mimg2URL = block.settings.url2 %}
+                          {% endunless %}
+                        {% endif %}
+                      {% endif %}
+                      {% endif %}
+                    {% endfor %}
+
+          <div class="site-nav__dropdown megamenu text-left">
+            <div class="page-width">
+              <div class="megamenu_image_and_item_flex {% if mimg1 == '' and mimg2 == '' %} no_megamenu_image_available{% endif %} {% unless mimg2 == '' %} two-parent-images{% endunless %}">
+                <div class="grid{% if dropdown_alignment == 'center' %} grid--center{% endif %}">
+                  {% assign childlinkFirst = 0 %}
+                  {%- for childlink in link.links -%}
+                    {% if forloop.index == 1 %}
+                      {% assign childlinkFirst = childlink.links.size %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if linkhandle == 'brands' %}                    
+                        <ul class="grand-child-wrapper">
+                            {%- for childlink in link.links -%}
+                              <li>
+                                <a href="{{ childlink.url }}" class="site-nav__dropdown-link {{ childlink.title | handle }}">{{ childlink.title }}</a>
+                              </li>
+                            {% endfor %}
+                        </ul>
+                  {% else %}
+                      <div class="grid__item  {% if link.links.size == 2 %}medium-up--one-half{% else %}medium-up--one-fifth{% endif %} appear-animation appear-delay-{{ animation_column }} {% if childlinkFirst > 10 or link.handle == 'events' %} {{ childlinkFirst }} divide_by_two_col_parent{% endif %}">
+                        {%- assign animation_column = animation_column | plus: 1 -%}
+      
+                        {%- for childlink in link.links -%}
+                          {%- liquid
+                            assign create_new_column = false
+      
+                            if childlink.levels > 0 and forloop.index != 1
+                              assign create_new_column = true
+                            endif
+      
+                            if childlink.levels == 0 and previous_column_type == 'full'
+                              assign create_new_column = true
+                            endif
+                          -%}
+      
+                      {% assign childlinkSize = childlink.links %}
+                          {%- if create_new_column -%}
+                            </div>
+                            <div class="grid__item {% if link.links.size == 2 %}medium-up--one-half{% else %}medium-up--one-fifth{% endif %} appear-animation appear-delay-{{ animation_column }} {% if childlinkSize.size > 10 or link.handle == 'events' %} {{ childlinkSize }} divide_by_two_col_parent{% endif %}">
+                            {%- assign animation_column = animation_column | plus: 1 -%}
+                          {%- endif -%}
+    
+                          {% comment %}
+                            {%- if childlink.levels > 0 and childlink.url contains '/collections/' -%}
+                              {%- if collections[childlink.object.handle].image != blank and section.settings.mega_menu_images -%}
+                                <a href="{{ childlink.url }}">
+                                  <div class="svg-mask svg-mask--landscape">
+                                  {%- render 'image-element',
+                                    img: collections[childlink.object.handle].image,
+                                    sizeVariable: '20vw',
+                                    alt: collections[childlink.object.handle].title,
+                                    classes: 'megamenu__collection-image',
+                                  -%}
+                                  </div>
+                                </a>
+                              {%- endif -%}
+                            {%- endif -%}
+                          {% endcomment %}
+      
+                          <div class="h5">
+                            <a href="{{ childlink.url }}" class="site-nav__dropdown-link site-nav__dropdown-link--top-level">{{ childlink.title }}</a>
+                          </div>
+      
+                          {%- liquid
+                            if childlink.levels > 0
+                              assign previous_column_type = 'full'
+                            else
+                              assign previous_column_type = 'single'
+                            endif
+                          -%}
+    
+                      {% if childlink.links.size > 0 %}
+                        <ul class="child-link-size-{{ childlink.links.size }}{% if childlink.links.size > 10 %} divide_by_two_col{% endif %} grand-child-wrapper">
+                        {% assign linkhandle = link.title | handle %}
+                        {% assign linkhandle = linkhandle | strip %}
+                        {%- for grandchildlink in childlink.links -%}
+                        {% assign mimg1Grand = '' %}
+                        {% assign grandlinkhandle = grandchildlink.title | handle | strip %}
+                        {% assign grandlinkhandle = grandlinkhandle | strip %}
+                            {% for block in section.blocks %}
+                              {% unless block.settings.parent_menu %}
+                                {% assign texthandle = block.settings.parent_menu_t | handle | strip %}
+                                {% assign texthandle = texthandle | strip %}
+                                {% assign grandhandle = block.settings.child_menu_t | handle | strip %}
+                                {% assign grandhandle = grandhandle | strip %}
+
+                                {% if linkhandle == texthandle and grandlinkhandle == grandhandle %}
+                                  {% if block.settings.img1 != blank %}
+                                    {% assign mimg1Grand = block.settings.img1 | img_url: 'master' %}
+                                  {% endif %}
+                                {% endif %}
+                              {% endunless %}
+                            {% endfor %}
+                              <li {% unless mimg1Grand == '' %}class="dflex-child-images-wrapper"{% endunless %}>
+                                <a href="{{ grandchildlink.url }}" class="coverthebox"></a>
+                                {% unless mimg1Grand == '' %}
+                                  <div class="mimg1Grand">
+                                    <img src="{{ mimg1Grand }}" class="image-mimg1Grand" />
+                                  </div>
+                                {% endunless %}
+                                <a href="{{ grandchildlink.url }}" class="site-nav__dropdown-link {{grandchildlink.title | handle}}">
+                                  {% assign gtitle = grandchildlink.title %}
+                                  {% if linkhandle == 'events' %}
+                                    {% assign gtitleArray = gtitle | split: ' - ' %}
+                                    {% if gtitleArray[0] %}<span class="top_title">{{ gtitleArray[0] }}</span>{% endif %}
+                                    {% if gtitleArray[1] %}<span class="btm_title">{{ gtitleArray[1] }}</span>{% endif %}
+                                  {% else %}
+                                    {{ gtitle }}
+                                  {% endif %}
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {% endif %}
+    
+                              
+                        {%- endfor -%}
+                      </div>
+                  {% endif %}
+                </div>
+              {% if mimg1 != '' or mimg2 != '' %}
+                <div class="image_wrapper_megamenu">
+                  {% unless mimg1 == '' %}
+                    <div class="parent_megamenu_img">
+                      <a href="{{ mimg1URL }}">
+                      <img src="{{ mimg1 }}" class="mimg" />
+                      </a>
+                    </div>
+                  {% endunless %}
+                  
+                  {% unless mimg2 == '' %}
+                    <div class="parent_megamenu_img">
+                      <a href="{{ mimg2URL }}">
+                      <img src="{{ mimg2 }}" class="mimg" />
+                      </a>
+                    </div>
+                  {% endunless %}
+                {% endif %}
+                </div>
+              </div>
+            </div>
+        {%- elsif has_dropdown -%}
+          <ul class="site-nav__dropdown text-left">
+            {%- for childlink in link.links -%}
+              {%- liquid
+                assign has_sub_dropdown = false
+                if childlink.links != blank
+                  assign has_sub_dropdown = true
+                endif
+              -%}
+
+              <li class="{% if has_sub_dropdown %} site-nav__deep-dropdown-trigger{% endif %}">
+                <a href="{{ childlink.url }}" class="site-nav__dropdown-link site-nav__dropdown-link--second-level{% if has_sub_dropdown %} site-nav__dropdown-link--has-children{% endif %}">
+                  {{ childlink.title | escape }}
+                  {%- if has_sub_dropdown -%}
+                    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon--wide icon-chevron-down" viewBox="0 0 28 16"><path d="m1.57 1.59 12.76 12.77L27.1 1.59" stroke-width="2" stroke="#000" fill="none"/></svg>
+                  {%- endif -%}
+                </a>
+                {%- if has_sub_dropdown -%}
+                  <ul class="site-nav__deep-dropdown">
+                    {%- for grandchildlink in childlink.links -%}
+                      <li>
+                        <a href="{{ grandchildlink.url }}" class="site-nav__dropdown-link">{{ grandchildlink.title | escape }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {% if is_megamenu or has_dropdown %}
+        </details>
+      {% endif %}
+    </li>
+  {%- endfor -%}
+</ul>

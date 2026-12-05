@@ -1,0 +1,320 @@
+{%- style -%}
+  {% comment %}
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Bold.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-BoldItalic.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Extralight.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Extralight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Italic.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Italic.woff') format('woff');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-ExtralightItalic.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-ExtralightItalic.woff') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Light.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-LightItalic.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Medium.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Regular.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-MediumItalic.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-MediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Semibold.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Semibold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }  
+  @font-face {
+    font-family: 'General Sans';
+    src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-SemiboldItalic.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-SemiboldItalic.woff') format('woff');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+  }
+  {% endcomment %}
+/**
+* @license
+*
+* Font Family: General Sans
+* Designed by: Frode Helland
+* URL: https://www.fontshare.com/fonts/general-sans
+* © 2024 Indian Type Foundry
+*
+* General Sans Extralight 
+* General Sans ExtralightItalic 
+* General Sans Light 
+* General Sans LightItalic 
+* General Sans Regular 
+* General Sans Italic 
+* General Sans Medium 
+* General Sans MediumItalic 
+* General Sans Semibold 
+* General Sans SemiboldItalic 
+* General Sans Bold 
+* General Sans BoldItalic 
+* General Sans Variable (Variable font)
+* General Sans VariableItalic (Variable font)
+
+*
+*/
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Extralight.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Extralight.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Extralight.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Extralight.ttf') format('truetype');
+  font-weight: 200;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-ExtralightItalic.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-ExtralightItalic.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-ExtralightItalic.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-ExtralightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'General Sans';  
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Light.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Light.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Light.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-LightItalic.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-LightItalic.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-LightItalic.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Regular.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Regular.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Regular.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Italic.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Italic.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Italic.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Medium.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Medium.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Medium.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-MediumItalic.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-MediumItalic.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-MediumItalic.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Semibold.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Semibold.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Semibold.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-SemiboldItalic.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-SemiboldItalic.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-SemiboldItalic.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-SemiboldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Bold.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Bold.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Bold.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-BoldItalic.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-BoldItalic.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-BoldItalic.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: italic;
+}
+/**
+* This is a variable font
+* You can control variable axes as shown below:
+* font-variation-settings: wght 700.0;
+*
+* available axes:
+'wght' (range from 200.0 to 700.0
+*/
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Variable.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Variable.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Variable.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-Variable.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+/**
+* This is a variable font
+* You can control variable axes as shown below:
+* font-variation-settings: wght 700.0;
+*
+* available axes:
+'wght' (range from 200.0 to 700.0
+*/
+@font-face {
+  font-family: 'General Sans';
+  src: url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-VariableItalic.eot?#iefix') format('embedded-opentype'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-VariableItalic.woff2') format('woff2'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-VariableItalic.woff') format('woff'),
+       url('https://cdn.shopify.com/s/files/1/0274/5994/4471/files/GeneralSans-VariableItalic.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: italic;
+}
+
+  :root {
+    --typeHeaderPrimary: {{ settings.type_header_font_family.family }};
+    --typeHeaderPrimary: 'General Sans';
+    --typeHeaderFallback: {{ settings.type_header_font_family.fallback_families }};
+    --typeHeaderSize: {{ settings.type_header_base_size | default: '32' | append: 'px' }};
+    --typeHeaderWeight: {{ settings.type_header_font_family.weight }};
+    --typeHeaderLineHeight: {{ settings.type_header_line_height | default: 1.4 }};
+    --typeHeaderSpacing: {{ settings.type_header_spacing | default: '25' | divided_by: 1000.00 | append: 'em' }};
+
+    --typeBasePrimary:{{ settings.type_base_font_family.family }};
+    --typeBasePrimary: 'General Sans';
+    --typeBaseFallback:{{ settings.type_base_font_family.fallback_families }};
+    --typeBaseSize: {{ settings.type_base_size | default: 16 | append: 'px' }};
+    --typeBaseWeight: {{ settings.type_base_font_family.weight }};
+    --typeBaseSpacing: {{ settings.type_base_spacing | default: '50' | divided_by: 1000.00 | append: 'em' }};
+    --typeBaseLineHeight: {{ settings.type_base_line_height | default: 1.4 }};
+    --typeBaselineHeightMinus01: {{ settings.type_base_line_height | default: 1.4 | minus: 0.1 }};
+
+    --typeCollectionTitle: {{ settings.type_collection_size | append: 'px' }};
+
+    --iconWeight: {{ settings.icon_weight | default: '5px' }};
+    --iconLinecaps: {{ settings.icon_linecaps | default: 'miter' }};
+
+    {% if settings.button_style == 'round-slight' %}
+        --buttonRadius: 3px;
+    {% elsif settings.button_style == 'round' %}
+        --buttonRadius: 50px;
+    {% else %}
+        --buttonRadius: 0;
+    {% endif %}
+
+    --colorGridOverlayOpacity: {{ settings.collection_grid_opacity | divided_by: 100.0 }};
+    --rnw-green: #000000;
+  }
+
+  .placeholder-content {
+    background-image: linear-gradient(100deg, {{ settings.color_small_image_bg }} 40%, {{ settings.color_small_image_bg | color_darken: 3 }} 63%, {{ settings.color_small_image_bg }} 79%);
+  }
+{%- endstyle -%}

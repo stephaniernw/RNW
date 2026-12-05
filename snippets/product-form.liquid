@@ -1,0 +1,159 @@
+
+    {%- liquid
+      assign disabledbtn = false
+      assign default_text = 'products.product.add_to_cart' | t
+      assign button_text = 'products.product.add_to_cart' | t
+      if template contains 'preorder'
+        assign default_text = 'products.product.preorder' | t
+        assign button_text = 'products.product.preorder' | t
+      endif
+      unless current_variant.available
+        assign button_text = 'products.product.sold_out' | t
+      endunless
+      assign btntxt = button_text
+      assign btntxtD = default_text
+      for tag in product.tags
+        if tag contains 'btntxt__'
+          assign btntxt = tag | replace: 'btntxt__', ''
+          assign btntxtD = btntxt
+        endif
+        if tag contains 'comingsoon'
+          assign btntxt = 'Coming soon'
+          assign btntxtD = btntxt
+          assign disabledbtn = true
+        endif
+      endfor
+    -%}
+
+{%- form 'product', product, id: form_id, class: 'product-single__form' -%}
+
+  {%- liquid
+    assign gift_card_recipient_feature_active = false
+    if block.settings.show_gift_card_recipient and product.gift_card?
+      assign gift_card_recipient_feature_active = true
+    endif
+
+    assign enable_dynamic_buttons = false
+    if show_dynamic_checkout and template != 'product.preorder' and gift_card_recipient_feature_active == false
+      assign enable_dynamic_buttons = true
+    endif
+  -%}
+
+  {%- if gift_card_recipient_feature_active -%}
+    {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+  {%- endif -%}
+
+  {%- if enable_dynamic_buttons -%}
+    <div class="payment-buttons">
+  {%- endif -%}
+
+  
+    {% render 'free-gift-selection' %}
+
+                          {%- assign free_products = product.metafields.custom.free_products.value -%}
+
+{%- if free_products == blank -%}
+    {% assign ptags = product.tags | join: ',,' %}
+    {% assign ptags = ptags | downcase %}
+    {% if ptags contains 'notify_me' or disabledbtn == true or ptags contains 'instoreonly' %}
+      <button
+
+        type="button"
+        name="notify_me"
+        class="btn btn--full {% unless ptags contains 'instoreonly' %}notify_me_btn{% endunless %}"
+        {% if disabledbtn == true %} dblock disabled="disabled"{% endif %}
+      >
+        <span>
+          {% if ptags contains 'instoreonly' %}
+            AVAILABLE INSTORE ONLY
+          {% elsif disabledbtn == true %}
+            COMING SOON
+          {% else %}
+          NOTIFY ME
+          {% endif %}
+        </span>
+      </button>
+    {% else %}
+      <button
+        {% if product.empty? or disabledbtn == true %}type="button"{% else %}type="submit"{% endif %}
+        name="add"
+        data-add-to-cart
+        class="btn btn--full add-to-cart{% if enable_dynamic_buttons and product.selling_plan_groups == empty %} btn--secondary{% endif %}"
+        {% unless current_variant.available %} disabled="disabled"{% endunless %}
+      {% if disabledbtn == true %} dblock disabled="disabled"{% endif %}
+      >
+        <span data-add-to-cart-text data-default-text="{{ btntxtD }}">
+          {{ btntxt }}
+        </span>
+      </button>
+  
+      {%- if enable_dynamic_buttons and disabledbtn == false -%}
+        {% unless ptags contains 'instoreonly' %}
+        {{ form | payment_button }}
+        {% endunless %}
+      {%- endif -%}
+    {% endif %}
+  {%- if enable_dynamic_buttons -%}
+    </div>
+  {%- endif -%}
+
+    {% endif %}
+                    
+  <div class="shopify-payment-terms product__policies">{{ form | payment_terms }}</div>
+
+  <select name="id" data-product-select class="product-single__variants no-js">
+    {%- for variant in product.variants -%}
+      {%- if variant.available -%}
+        <option {% if variant == product.selected_or_first_available_variant %}
+          selected="selected"{% endif %}
+          value="{{ variant.id }}">
+          {{ variant.title }} - {{ variant.price | money_with_currency }}
+        </option>
+      {%- else -%}
+        <option disabled="disabled">
+          {{ variant.title }} - {{ 'products.product.sold_out' | t }}
+        </option>
+      {%- endif -%}
+    {%- endfor -%}
+  </select>
+  <script>
+  function checkForStock() {
+    const escBlock = document.querySelector('#esc-oos-form');
+    const submitButton = document.querySelector('.add-to-cart.btn--secondary');
+
+    if (submitButton.hasAttribute('disabled') || submitButton.disabled) {
+        escBlock.style.display = 'block';
+    } else {
+        escBlock.style.display = 'none';
+    } 
+  }
+
+  
+  function initMutationObserver() {
+  const targetNode = document.body;
+  const observerOptions = {
+    childList: true,
+    subtree: true,
+  };
+
+  const observer = new MutationObserver((mutationsList) => {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'childList') {
+        let container = document.querySelector('.product-block.metaproducts_ele');
+
+        if (container) {
+          console.log(`Class "${container?.className}"are now present in the DOM.`);
+          checkForStock();
+        }
+      }
+    }
+  });
+
+  observer.observe(targetNode, observerOptions);
+}
+
+document.addEventListener('DOMContentLoaded', initMutationObserver);
+</script>
+
+{%- endform -%}
+{% render 'payment-info', current_variant: product.selected_or_first_available_variant %}

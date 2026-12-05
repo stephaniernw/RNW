@@ -1,0 +1,2583 @@
+/* Dark mode override for the announcement bar */
+@media (prefers-color-scheme: dark) {
+  .ss-announcement-bar {
+    background-color: #222222 !important; /* Elegant dark grey */
+    color: #ffffff !important;            /* Ensures text stays readable */
+  }
+  
+  .ss-announcement-bar__message li::after {
+      background-color: #fff !important; /* Elegant dark grey */
+  }
+  /* Optional: Adjust links inside the announcement bar if they become invisible */
+  .ss-announcement-bar li,
+  .ss-announcement-bar a {
+    color: #ffffff !important;
+  }
+  .lightmode {
+    display: none;
+  }
+}
+@media (prefers-color-scheme: light) {
+  .darkmode {
+    display: none;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .search-form-show {
+    display: block !important;
+  }
+  .search-icon-hide {
+    display: none !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .search-form-show {
+    display: none !important;
+  }
+  .search-icon-hide {
+    display: flex !important;
+  }
+}
+
+@media only screen and (min-width: 769px) {
+  .medium-up-hide {
+    display: none !important;
+  }
+  body .footer__newsletter-btn:after {
+    content: ">";
+    padding: 0 5px;
+  }
+  .hero__link a.btn {
+    min-width: 156px;
+  }
+  .rnw-result-photo-media-main .btn {
+    min-width: 125px;
+  }
+
+  .link-handle-womens .grid__item.medium-up--one-fifth.divide_by_two_col_parent~.grid__item.medium-up--one-fifth {
+    width: 10%;
+  }
+
+  .link-handle-womens .grid__item.medium-up--one-fifth.divide_by_two_col_parent {
+    width: calc(30% - 5px)!important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1260px) {
+  body .site-header__logo a.site-header__logo-link {
+    width: 160px;
+  }
+  body .header-item--logo, .header-layout--left-center div.header-item--logo, 
+  body .header-layout--left-center .header-item--icons {
+    -webkit-box-flex: 0 0 160px;
+    -ms-flex: 0 0 160px;
+    flex: 0 0 160px;
+  }
+
+  body .site-nav__link {
+    font-size: 12px;
+  }
+  .logo-bar {
+    gap: 0;
+  }  
+  .logo-bar__item {
+    margin: 6px;
+    padding: 20px;
+  }
+  .featured-collection-wrapper {
+    padding-left: 15px;
+  }  
+  .featured_collections_tabber .owl-nav {
+    right: 15px;
+  }
+  .footer-bottom-content {
+    padding-bottom: 20px;
+  }  
+  .footer__logo {
+    padding-top: 40px;
+  }
+  .footer__item-padding.newsletter_footer_block {
+    padding-top: 30px;
+  }
+  .boost-sd__toolbar-item.boost-sd__toolbar-item--sorting {
+    width: 100%;
+  }
+  .arne-color-swatch-element {
+    padding: 1px;
+  }
+  .template-product .product-single__meta {
+    margin: 0 auto;
+  }
+  .designers-text {
+    text-align: center;
+  }
+  header .site-nav__link--icon {
+    display: flex;
+    align-items: center;
+  }
+  .rnw-gait-analysis-image-with-text-txt {
+    padding: 20px;
+  }  
+  .rnw-gait-analysis-image-with-text-section {
+    padding: 10px;
+  }  
+  .rnw-gait-analysis-icon-content {
+    padding: 15px;
+  }  
+  .rnw-gait-analysis-icon-content h2 {
+    font-size: 16px;
+  }  
+  .rnw-gait-analysis-content-column {
+    padding: 20px 0;
+  }  
+  .rnw-gait-analysis-upper-image {
+    width: calc(50% - 8px);
+  }  
+  .rnw-gait-analysis-upper-image img {
+    max-width: 100%;
+  }
+  .meet-the-team-img {
+    gap: 10px;
+  }  
+  .item.mteam {
+    width: calc(20% - 8px);
+  }
+  .block-info {
+    width: calc(33% - 9px);
+  }  
+  .rteinfo {
+    padding-bottom: 30px;
+  }
+  .rnw-elite-entry-section {
+    padding: 0;
+  }
+  .rnw-prizes-section-section {
+    padding: 0;
+  }
+  .rnw-prizes-bonus-section {
+    margin: 0;
+  }
+  .rnw-prizes-sec ul {
+    margin: 0;
+  }
+  .bonus-table-content ul:first-child li {
+    padding: 0;
+  }
+  .medium-up--hide.rnw-prizes-bonus-left-column {
+    width: 100%;
+  }
+  .rnw-prizes {
+    padding: 20px;
+  }  
+  .rnw-prizes-bonus-section {
+    padding: 20px;
+  }
+  .bonus-table-content li {
+    font-size: 14px;
+  }
+  .rnw-prizes-bonus-left-column h2 br {
+    display: none;
+  }
+  .temp-suffix-event-information .page-content .rte.rte--nomargin h2 {
+    margin-bottom: 10px;
+  }
+  .rnw-prizes-bonus-left-column {
+    width: 100%;
+  }
+  .rnw-prizes-bonus-right-column {
+    width: 100%;
+  }
+  .rnw-prizes-bonus-section {
+    gap: 0;
+  }
+  .rnw-prizes-bonus-left-column h2 {
+    padding-bottom: 10px;
+  }
+  .rnw-prizes-bonus-left-column h2 br {
+    display: none;
+  }
+  .eimg-content img {
+    max-width: 100%;
+  }  
+  .eimg-content {
+    padding: 20px;
+  }  
+  section.route-map {
+    padding: 40px 0;
+  }
+  .pricing {
+    font-size: 32px;
+  }
+  .rnw-prizes-rightcolumn-child {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }  
+  .rnw-prizes-rightcolumn-child .club-runner+br,
+  .rnw-prizes-rightcolumn-child .pricing+br {
+    display: none;
+  }
+  .timer-block {
+    min-width: 50px;
+  }
+  .iframe_contact h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+}
+
+@media screen and (min-width: 900px) and (max-width: 1260px) {
+  body .site-nav__link {
+    font-size: 12px;
+  }
+}
+@media screen and (min-width: 769px) and (max-width: 889px) {
+  body .site-nav__link {
+    font-size: 10px;
+    padding: 4px;
+  }
+}
+@media screen and (min-width: 767px) and (max-width: 771px) {
+  body .site-nav__link {
+    padding: 3px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .small-hide {
+    display: none !important;
+  }
+  .mobile__nav header .header__btns button {
+    padding: 10px 15px;
+    font-size: 14px;
+    border: 0;
+    background: white;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .mobile__nav nav {
+    width: 100%;
+    height: 100%;
+  }
+  .mobile__nav nav ul.first-level {
+    width: 100%;
+    height: calc(100% - 100px);
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+  }
+  a.back__menu {
+    color: #000;
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+  .mobile__nav nav ul.second-level {
+    width: 100%;
+    height: calc(100% - 180px);
+    position: absolute;
+    top: 70px;
+    right: 0;
+    bottom: 0;
+    transform: translateX(100%);
+    transition: transform 400ms ease-in;
+    overflow: auto;
+  }
+  .mobile__nav nav ul.second-level.active {
+    transform: translateX(0%);
+  }
+  .mobile__nav nav ul.third-level {
+    width: 100%;
+    height: calc(100% - 180px);
+    position: absolute;
+    top: 70px;
+    right: 0;
+    bottom: 0;
+    transform: translateX(100%);
+    transition: transform 400ms ease-in;
+    overflow: auto;
+  }
+  .mobile__nav nav ul.third-level.active {
+    transform: translateX(0%);
+  }
+  .mobile__nav nav a[data-level-id] {
+    position: relative;
+  }
+  .mobile__nav nav a[data-level-id]::after {
+    position: absolute;
+    right: 0;
+  }
+  .mobile__nav nav a.back__menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+  }
+  .mobile__nav nav a.back__menu[data-level-id]: {
+    
+    left: 0;
+  }
+  .mobile__nav {
+    display: block;
+    height: 80vh;
+    overflow-x: hidden;
+  }
+  .mobile__nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  #NavDrawer .drawer__scrollable {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .mobile__nav ul {
+    padding: 0 20px;
+    background: #ffffff;
+  }
+  .mobile__nav li {
+    color: #000;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+  .mobile__nav li a {
+    display: block;
+    width: 100%;
+    padding: 20px 0;
+  }
+  ul.first-level a,
+  ul.second-level a {
+    border-bottom: 1px solid #F5F5F5;
+  }
+  ul.first-level li:last-child a, 
+  ul.second-level li:last-child a {
+    border: none;
+  }
+  body #NavDrawer .drawer__scrollable {
+    padding-top: 0;
+  }
+  .mobile__nav li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .second-level.linkhandle-brands a,
+  .third-level a {
+    color: var(--black-copy, #000);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 40px; /* 285.714% */
+    padding: 0 !important;
+    border: none;
+    text-transform: initial;
+  }
+  .modal_team .content .rte .inrte {
+    padding: 0;
+    max-height: 220px;
+  }
+  body .modal_team {
+    height: auto;
+    padding-bottom: 10px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .designers-col {
+    width: 50%;
+    padding-bottom: 40px;
+  }
+  .designers-title {
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 14px;
+  }
+  ul.designers-list {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+  }
+  body .hero__text-content.horizontal-left {
+    text-align: center;
+  }
+  .site-nav__link--icon {
+    display: flex;
+    align-items: center;
+  }
+  header .site-nav__link--icon svg {
+    width: 21px;
+  }
+  .announcement-slider[data-compact=true] .announcement-link-text, 
+  .announcement-slider[data-compact=true] .announcement-text {
+    display: inline-flex;
+  }  
+  .announcement-slider__slide span:first-child {
+      margin-right: 5px;
+  }
+  h2.section-header__title {
+    color: #000;
+    font-size: 20px;
+    font-style: normal;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  h2.section-header__title svg {
+      width: 14px;
+  }
+  ul.tabs li {
+      font-size: 16px;
+      padding-bottom: 6px;
+  }
+  ul.tabs {
+      gap: 10px;
+  }
+  .slider-text-image-row {
+    padding: 0;
+  }  
+  .slider-text-image-row-wrapper {
+      gap: 0;
+  }  
+  .slider-text-image-column.section-image {
+      width: 100%;
+  }  
+  .slider-text-image-column.section-text {
+      width: 100%;
+  }
+  .slider-text-image .owl-dots {
+    position: unset;
+    flex-direction: inherit;
+    justify-content: center;
+    padding-top: 50px;
+  }
+  .slider-text {
+      padding: 0;
+  }
+  .slider-text-image-row-wrapper a.btn.slider_section_btn {
+      width: 100%;
+  }
+  .slider-text-image-column.section-heading {
+    display: none;
+  }  
+  .slider-subtext {
+      margin-bottom: 5px;
+  }  
+  .slider-text {
+      margin-top: 25px;
+  }
+  .logo-bar__item {
+    flex: unset;
+    width: 100%;
+    margin: 0;
+    padding: 6px;
+    min-height: 80px;
+  }
+  .logo_list_wrapper .page-width {
+    padding: 0;
+  }
+  .featured_collections_tabber .page-width--flush-small {
+    padding-left: 17px;
+  }
+  .rnw-nxt-race-sec-column.images-column {
+    width: 100%;
+  }
+  .rnw-nxt-race-sec-img-column {
+      width: 100%;
+  }
+  .rnw-nxt-race-sec {
+      flex-direction: column-reverse;
+      gap: 50px;
+  }
+  .rnw-nxt-race-sec-img {
+      display: none;
+  }
+  .rnw-nxt-race-sec-content {
+      width: 100%;
+  }
+  .ooo-instagram-header {
+    flex-wrap: wrap;
+    text-align: center;
+    justify-content: center;
+  }.rotate_heading .section-header {
+    position: unset;
+    writing-mode: unset;
+    transform: none;
+    justify-content: flex-start;
+    padding-bottom: 30px;
+  }  
+  .rotate_heading .grid {
+      padding: 0;
+      margin: 0;
+  }  
+  .featured_collections_list .page-width .grid:after {
+      top: -50px;
+      left: auto;
+      max-width: 120px;
+      transform: rotate(180deg);
+      transform: rotateY(-180deg);
+      right: 17px;
+  }
+  .featured_collections_list .page-width {
+    padding-right: 0;
+  }  
+  .collection-list-carousel .owl-stage {
+      padding-left: 0 !important;
+  }
+  .feature-row-wrapper .feature-row__images,
+  .feature-row-wrapper .feature-row__text {
+      padding-left: 0;
+      padding-right: 0;
+  }
+  .ooo-instagram-feed__list {
+    padding: 20px 0 !important;
+  }
+  .footer-bottom-content {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    padding-bottom: 80px;
+  }
+  .footer__item-padding.newsletter_footer_block {
+    margin-top: 50px;
+  }
+  .footer__newsletter {
+    max-width: 100%;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+  }  
+  .footer__newsletter button {
+      margin: 0;
+      background: #ffffff;
+      color: #272727;
+      width: calc(35% - 5px);
+  }  
+  .footer__newsletter-input {
+      width: 100%;
+  }
+  .footer__logo {
+    text-align: center;
+    padding-top: 30px;
+    padding-bottom: 1px;
+  }  
+  .rte.logo_desc {
+      margin: 20px auto;
+  }
+  .footer__item-padding.newsletter_footer_block .footer__collapsible p {
+    max-width: 80%;
+    padding: 4px 0;
+  }
+  .ooo-instagram-header h2.h2 {
+    font-size: 16px;
+    width: 100%;
+  }  
+  .ooo-instagram-header .rte {
+      font-size: 16px;
+      display: block;
+  }
+  .rnw-nxt-race-sec-content-inner .rte {
+    max-width: 285px;
+    margin-left: auto;
+    margin-right: auto;
+  }  
+  .rnw-nxt-race-sec-content-inner {
+      max-width: 100%;
+  }  
+  .rnw-nxt-race-sec-content-inner .btn {
+      width: 100%;
+      display: block;
+  }  
+  .rnw-nxt-race-sec-content-inner .btn--link.btnlink {
+      border: 2px solid #000;
+      padding: 12px 30px;
+      height: 46px;
+      color: var(--black-copy, #000);
+      text-align: center;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 600;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }  
+  .rnw-nxt-race-sec-content-inner .btn--link.btnlink svg {
+      display: none;
+  }  
+  .rnw-nxt-race-sec-content-inner a.btn.btn--primary.btnbook_now {
+      color: var(--black-copy, #000);
+      text-align: center;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: normal;
+      margin-top: 35px;
+      text-transform: uppercase;
+  }
+  .rnw-nxt-race-sec-iimg.left_img {
+    width: 100%;
+  }  
+  .rnw-nxt-race-sec-iimg.right_img {
+      width: 100%;
+  }
+  .rnw-nxt-race-sec-column.images-column.owl-carousel {
+    margin-right: -17px;
+  }  
+  .rnw-nxt-race-sec-column.images-column.owl-carousel .owl-stage {
+      padding-left: 0 !important;
+  }
+  .rnw-nxt-race-sec .owl-carousel .owl-stage {
+    display: flex;
+  }  
+  .rnw-nxt-race-sec .owl-carousel .owl-item img {
+      width: auto;
+      height: 100%;
+  }  
+  .rnw-nxt-race-sec-iimg.right_img {
+      height: 100%;
+  }
+  .rnw-nxt-race-sec-img-column {
+    padding-right: 17px;
+  }  
+  .rnw-nxt-race-main .page-width {
+      padding-right: 0;
+  }
+  body body .boost-sd__toolbar {
+  width: 100%;
+  }
+  body .boost-sd__toolbar {
+    width: 100%;
+  }
+  body .boost-sd__toolbar--1_1 .boost-sd__toolbar-item {
+    width: 100%;
+  }
+  body .boost-sd-layout {
+    padding: 0;
+  }
+  body .boost-sd__filter-tree-vertical--right {
+    right: unset; 
+    left: 0; 
+  }  
+  body .boost-sd__filter-tree-vertical-close-filter--right {
+    left: unset;
+    right: -40px;
+  }
+  body .boost-sd__toolbar-top-mobile {
+    flex-direction: row-reverse;
+    border: none;
+  }  
+  body button#boost-sd__filter-tree-toggle-button span {
+    background-color: #000000;
+    color: #FFF;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+  body button#boost-sd__filter-tree-toggle-button {
+    background-color: #000000;
+  }
+  body .boost-sd__toolbar-top-mobile .boost-sd__sorting {
+    border: none;
+    max-width: max-content;
+  }  
+  body .boost-sd__toolbar-top-mobile {
+    justify-content: space-between;
+  }  
+  body .boost-sd__filter-tree-toggle-button {
+    max-width: max-content;
+    gap: 10px;
+  }
+  body .boost-sd__product-vendor {
+    color: var(--grey-medium, #B8B8B8);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  /* body a.boost-sd__product-link {
+    padding: 0;
+  } */
+  .arne-color-swatch-containers .owl-stage {
+    padding-left: 0 !important;
+  }
+  body .product__main-photos .flickity-page-dots {
+    width: 100%;
+    display: inline-flex;
+  }  
+  body ol.flickity-page-dots .dot {
+    display: inline-block;
+    height: 100%;
+    flex: 1 100%;
+    text-align: center;
+    cursor: default;
+    height: 4px !important;
+    border-radius: 0;
+    margin: 0;
+    background-color: #EBEBEB;
+  }
+  .template-product h1.h2.product-single__title {
+    font-size: 20px;
+    line-height: 24px; /* 120% */
+    text-align: left;
+  }  
+  .template-product .product-single__vendor {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px; /* 87.5% */
+    text-align: left;
+    margin-bottom: 10px;
+  }
+  a.reviewsio img {
+    max-width: 160px;
+  }  
+  label.free_badge {
+    font-size: 12px !important;
+    padding: 6px 10px;
+  }  
+  .title-upper-row.medium-up--hide {
+    margin-top: 14px;
+  }
+  .product-block {
+    text-align: left;
+  }  
+  li.sales-point {
+    margin: 0;
+  }  
+  body ul.sales-points {
+    margin: 0;
+  }  
+  .product-block.product-block--sales-point {
+    margin-bottom: 10px;
+    padding-top: 30px;
+  }
+  .section-header.header-video-section h2 {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 35.62px; /* 178.098% */
+    text-transform: uppercase;
+  }  
+  .section-header.header-video-section {
+    width: 100%;
+  }  
+  .video_wrapper_ele .video-wrapper {
+    width: 100%;
+  }  
+  .video_wrapper_ele {
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+  .video_wrapper_ele .video-wrapper {
+    padding-bottom: 60%;
+  }
+  .grid-overflow-wrapper .product-recommendations-placeholder .grid__item {
+    flex: 0 0 60vw;
+    float: none;
+    white-space: normal;
+    width: 60vw;
+  }
+  product-recommendations .grid-overflow-wrapper::-webkit-scrollbar {
+    height: 0;
+  }
+  .section-header.header-video-section .rte {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  product-recommendations .section-header__title {
+    color: var(--black-copy, #000);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 120% */
+    text-transform: uppercase;
+  }  
+  /* CROSS CHECK */
+  .rnw-nxt-race-sec-img-content {
+      flex-direction: column;
+      width: 100%;
+      gap: 12px;
+  }
+  .rnw-nxt-race-sec-imgs {
+      width: 100%;
+      gap: 16px;
+  }
+  .rnw-nxt-race-sec-img p {
+      color: var(--rnw-green, #1FD31B);
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 18.892px;
+      letter-spacing: -0.4px;
+      text-transform: uppercase;
+  }
+  .rnw-nxt-race-sec-img img {
+      display: none;
+  }
+  .rnw-nxt-race-sec-img {
+      writing-mode: initial;
+      transform: none;
+  }
+  .rnw-nxt-race-sec-content h2 {
+      color: var(--black-copy, #000);
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: -0.6px;
+      text-transform: uppercase;
+  }
+  .rnw-nxt-race-sec-content p {
+      margin: 15px auto;
+  }
+  .rnw-nxt-race-sec {
+      flex-direction: column-reverse;
+  }
+  .rnw-nxt-race-sec-content a {
+      color: var(--black-copy, #000);
+      text-align: center;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: normal;
+      text-transform: uppercase;
+  }
+  .rnw-nxt-race-sec-iimg {
+      width: 100%;
+      max-block-size-height: 100%;
+  }
+  .rnw-event-travel-sec {
+      flex-direction: column;
+  }
+  .rnw-event-travel-leftcolumn {
+      width: 100%;
+  }
+  .rnw-event-travel-rightcolumn {
+      width: 100%;
+      flex-direction: column;
+  }
+  .rnw-event-travel-rightcolumn-img {
+      width: 100%;
+  }
+  .rnw-event-travel-rightcolumn-content {
+      width: 100%;
+  }
+  h2.rnw-event-travel-leftcolumn-heading {
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: -0.6px;
+  }
+  .rnw-event-travel-leftcolumn h2 {
+      font-size: 16px;
+      letter-spacing: -0.48px;
+  }
+  .rnw-event-travel-rightcolumn-img img {
+      height: 344px;
+      width: 344px;
+  }
+  .rnw-event-travel-rightcolumn-content h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+  }
+  .rnw-eco-water-sec {
+      flex-direction: column;
+  }
+  .rnw-eco-water-leftcolumn {
+      width: 100%;
+  }
+  .rnw-eco-water-rightcolumn {
+      width: 100%;
+      flex-direction: column;
+  }
+  .rnw-eco-water-rightcolumn-content {
+      width: 100%;
+  }
+  .rnw-eco-water-rightcolumn-img {
+      display: none;
+  }
+  .rnw-eco-water-rightcolumn-content h2,
+  .rnw-eco-water-leftcolumn h2 {
+      font-weight: 500;
+  }
+  .rnw-columns-content-sec {
+      flex-direction: column;
+      padding: 0px 0px;
+  }
+  .rnw-columns-content-leftcolumn {
+      width: 100%;
+  }
+  .rnw-columns-content-rightcolumn {
+      width: 100%;
+  }
+  .rnw-columns-content-leftcolumn-icon-text h2, 
+  .rnw-columns-content-rightcolumn-icon-text h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+      text-transform: uppercase;
+  }
+  .rnw-prizes-sec {
+      flex-direction: column;
+      padding: 0 0;
+  }
+  .rnw-prizes-leftcolumn {
+      width: 100%;
+  }
+  .rnw-prizes-rightcolumn {
+      width: 100%;
+  }
+  .rnw-fundraise-sec {
+      flex-direction: column;
+  }
+  .rnw-fundraise-leftcolumn {
+      width: 100%;
+  }
+  .rnw-fundraise-rightcolumn {
+      width: 100%;
+  }
+  .rnw-fundraise-leftcolumn h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+  }
+  /* CROSS CHECK */
+
+  .wrapperimg-in-a-row .imgwrp {
+    width: calc(50% - 10px);
+    width: 100%;
+     padding-bottom: 25px;
+  }
+  h2.racename {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .featured_event_wrapper {
+    flex-direction: column;
+  }
+  .img_featured_event img {
+    width: 100%;
+  }
+  .desc_featured_event {
+    width: 100%;
+  }
+  .img_featured_event {
+    width: 100%;
+  }
+  .wrapperimg-in-a-row {
+    gap: 16px;
+  }
+  .featured_event_wrapper h2.racename {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12.538px;
+  }
+  .contentoverlay .rte {
+    display: none;
+  }
+  a.btn.event-featured-btn {
+    display: none;
+  }
+  .featured_event_wrapper h2.racedate p {
+    display: block;
+    color: var(--rnw-mid-gray-1, #B8B8B8);
+    font-size: 14px;
+  }
+  .desc_featured_event {
+    padding: 0;
+  }
+  .featured_event_wrapper {
+    padding-top: 4px;
+  }
+  body .boost-sd__toolbar-item {
+  padding-bottom: 5px;
+  }
+  
+  body .boost-sd__toolbar-content {
+    padding-top: 10px;
+  }
+  
+  body .boost-sd__toolbar-container {
+    position: sticky;
+    top: 45px;
+    z-index: 28;
+    background: #ffffff;
+  }
+  body .boost-sd__toolbar-content {
+    border: none;
+  }
+  .route-map-inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .titlezip h3 span {
+      font-size: 24px;
+  }
+  .rnw-race-topbanner-midsec span {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: normal;
+  }
+  .rnw-race-topbanner-midsec h2 {
+      font-size: 20px;
+      line-height: normal;
+  }
+  .rnw-prizes-leftcolumn.event-price-clmn {
+      padding-top: 20px;
+  }
+  .rnw-event-travel-sec-col_left {
+      width: 100%;
+  }
+  .rnw-event-travel-sec-col_right {
+      flex-direction: column;
+      width: 100%;
+  }
+  .rnw-event-travel-sec-col_right-img {
+      width: 100%;
+  }
+  .rnw-event-travel-sec-col_right-content {
+      width: 100%;
+  }
+  ul.tabs {
+      display: none;
+  }
+  h2.section-header__title {
+      text-align: left;
+      align-items: baseline;
+  }
+  .grid-product__title.grid-product__title--body {
+      color: var(--black-copy, #000);
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 16px;
+      text-transform: uppercase;
+  }
+  .grid-product__price {
+      color: #000;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+  }
+  .route-map-inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .titlezip h3 span {
+      font-size: 24px;
+  }
+  .rnw-race-topbanner-midsec span {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: normal;
+  }
+  .rnw-race-topbanner-midsec h2 {
+      font-size: 20px;
+      line-height: normal;
+  }
+  .rnw-race-topbanner-bottomsec-child h2 {
+      font-size: 20px;
+      font-style: normal;
+      padding: 5px 0;
+  }
+  .rnw-race-topbanner-bottomsec-child {
+      width: calc(33.33% - 24px);
+  }
+  .rnw-race-topbanner-bottomsec-child svg {
+      display: none;
+  }
+  .rnw-prizes-leftcolumn.event-price-clmn {
+      padding-top: 20px;
+  }
+  .rnw-event-travel-sec-col_left {
+      width: 100%;
+  }
+  .rnw-event-travel-sec-col_right {
+      flex-direction: column;
+      width: 100%;
+  }
+  .rnw-event-travel-sec-col_right-img {
+      width: 100%;
+  }
+  .rnw-event-travel-sec-col_right-content {
+      width: 100%;
+  }
+  ul.tabs {
+      display: none;
+  }
+  h2.section-header__title {
+      text-align: left;
+      align-items: baseline;
+  }
+  .grid-product__title.grid-product__title--body {
+      color: var(--black-copy, #000);
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 16px;
+      text-transform: uppercase;
+  }
+  .grid-product__price {
+      color: #000;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+  }
+  .route-map-image {
+      width: 100%;
+  }
+  .route-map-info {
+      width: 100%;
+  }
+  .eimg-content {
+      padding: 0;
+  }
+  .eimg-content img {
+      width: 100%;
+  }
+  .route-map-inner {
+      padding: 60px 0;
+  }
+  li.container-img-txt img {
+      width: 20px;
+  }
+  li.container-img-txt {
+      gap: 9px;
+  }
+  .features_race ul {
+      gap: 15px;
+  }
+  .eimg-content h4 {
+      font-size: 14px;
+  }
+  h2.rnw-race-topbanner {
+      font-size: 20px;
+  }
+  .rnw-event-travel-sec-col_right-content {
+    padding: 0;
+  }
+  .rnw-eco-water-sec {
+      padding: 0;
+  }
+  .rnw-eco-water-leftcolumn {
+      padding: 0;
+      background: none;
+  }
+  .rnw-event-travel-sec {
+      padding: 0;
+  }
+  .rnw-eco-water-rightcolumn-content {
+      padding: 0;
+  }
+  .rnw-eco-water-rightcolumn {
+      background: none;
+  }
+  .rnw-columns-content-leftcolumn-icon-text.dflex_wrp {
+    white-space: break-spaces;
+  } 
+  .rnw-fundraise-rightcolumn h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+  }
+  .rnw-eco-water-rightcolumn-content h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+  }
+  .rnw-eco-water-leftcolumn h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+  }
+  .rnw-event-travel-sec-col_right-sub-content h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+  }
+  h2.rnw-event-travel-sec-col_left-heading {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+      line-height: 28px;
+  }
+  .event-price-clmn h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+  }
+  .rnw-race-topbanner-midsec span {
+      display: none;
+  }
+  .rnw-race-topbanner-midsec h2 {
+      display: none;
+  }
+  .rnw-race-topbanner-uppersec a {
+      width: 100%;
+  }
+  
+  .rnw-columns-content-sec h2:after,
+  .rnw-fundraise-sec h2:after,
+  .rnw-eco-water-sec h2:after,
+  .rnw-eco-water-sec h2:after,
+  .rnw-prizes-sec h2:after,
+  .rnw-event-travel-sec-col_right-sub-content h2:after {
+      content: "+";
+      position: absolute;
+      right: 0;
+  }
+  h2.rnw-event-travel-sec-col_left-heading {
+      font-size: 20px ! Important;
+  }
+  .rnw-event-travel-sec-col_right-img img {
+      max-height: 340px;
+      width: 100%;
+      object-fit: cover;
+  }
+  .rnw-race-topbanner-uppersec a {
+     font-size: 16px;
+  }
+  a.btn.slider_section_btn {
+    text-align: center;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+  svg.line_svg_index-3 {
+    display: none;
+  }
+  .rnw-race-topbanner-bottomsec {
+    gap: 16px;
+  }
+  .rnw-race-topbanner-uppersec-in {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column-reverse;
+  }
+  .rnw-race-topbanner-image {
+    max-width: 100%;
+    padding: 0;
+    padding-bottom: 40px;
+  }
+  .rnw-race-topbanner-sec {
+    padding-top: 0;
+  }
+  li.mobile-nav__item.mobile-nav__item--secondary {
+    padding: 0 20px;
+  }
+  a.mobile-nav__link.account-drawer-link {
+    background-color: #1FD31B;
+    width: 100%;
+    display: block;
+    padding: 12px;
+    color: var(--black-copy, #000);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.28px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .mobile-nav__grandchildlist:before {
+    content: none;
+  }
+  body .mobile-nav__grandchildlist .mobile-nav__link {
+    padding-left: 20px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+  }
+  ul.mobile-nav .collapsible-trigger__icon--circle {
+    border: none;
+  }
+  .mobile-nav__toggle button {
+    border: none;
+  }
+  .mobile-nav__social li.mobile-nav__social-item a {
+    padding: 0;
+    border: none;
+    display: inline-block;
+  }
+  .mobile-nav__social li.mobile-nav__social-item {
+    border: none;
+    flex: unset;
+  }
+  .mobile-nav__social {
+    gap: 20px;
+    justify-content: center;
+  }
+  h2.rnw-event-travel-sec-col_left-heading {
+      padding-top: 70px;
+  }
+  .rnw-event-travel-sec-col_right-img {
+      padding-top: 20px;
+  }
+  .rnw-event-travel-sec-col_right-content {
+      padding-top: 70px;
+  }
+  .rnw-eco-water-rightcolumn {
+      margin-bottom: 20px;
+  }
+  .section-header {
+      padding-top: 20px;
+  }
+  .eimg-content {
+    padding-top: 50px;
+  }
+  p.zipcode {
+      display: none;
+  }
+  .eimg-content h4 {
+    padding-top: 40px;
+    margin: 0 auto;
+    padding-bottom: 26px;
+  }
+  span.recommen {
+   right: 15px;
+  }
+  .grid__item_acc.appear-animation.account-url-wrapper {
+    padding: 0 17px;
+  }
+
+
+  .template-collection header h1.section-header__title {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+  
+  .template-collection header.section-header.section-header--flush {
+    padding-top: 0;
+    padding-bottom: 20px;
+  }
+  .template-index .promo-grid__text .rte--block.rte--em {
+     font-size: 14px;
+     line-height: 12.353px;
+  }
+ .template-index .promo-grid__text h2.rte--block.rte--strong {
+      font-size: 18px;
+      font-weight: 600;
+     padding: 0;
+      line-height: 12.353px;
+  }
+  .template-index .promo-grid__text a.btn.btn--inverse {
+      color: #FFF;
+      text-align: center;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+      text-transform: uppercase;
+      border: 0.772px solid #FFF;
+      border-bottom: 1px solid!Important;
+      margin-top: 15px;
+  }
+  .template-index .type-advanced .promo-grid__content {
+      padding: 40px;
+  }
+  .desc_inner_wrp .dflex_wrp+.rte {
+    display: none;
+  }  
+  .rnw-columns-content-sec {
+    gap: 15px;
+  }
+  .event-price-clmn-inner h2+.collapse_container {
+    display: none;
+  }
+  .rnw-prizes-sec {
+    gap: 20px;
+  }
+  .event-price-clmn h2 {
+    padding: 0;
+  }
+  .rnw-prizes-leftcolumn.event-price-clmn {
+    padding: 0;
+  }
+  .desc_inner_wrp .dflex_wrp {
+    margin-bottom: 10px;
+  }
+  .rnw-prizes-main {
+    margin-top: 20px;
+    padding-bottom: 60px;
+  }
+  .desc_inner_wrp svg {
+    display: none;
+  }  
+  .rnw-columns-content-sec h2 {
+    padding: 0;
+  }
+  .rnw-event-travel-main .page-width {
+    padding: 0;
+  }  
+  .rnw-event-travel-main .rnw-event-travel-sec-col_left {
+    padding: 0 17px;
+  }  
+  .rnw-event-travel-sec-col_right-img {
+    padding-left: 17px;
+    padding-right: 17px;
+    padding-bottom: 60px;
+  }  
+  .rnw-event-travel-sec .rnw-event-travel-sec-col_right-content {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .rnw-fundraise-sec .rte_event {
+    display: none;
+  }  
+  .rnw-fundraise-sec {
+    gap: 20px;
+  }
+  .template-index .slider-text-image-column.section-text h2 {
+    font-size: 20px;
+    margin: 0 0 25px 0;
+  }
+  .template-index a.btn.slider_section_btn {
+      margin-top: 40px;
+  }
+  .template-index .feature-row__text {
+      padding-top: 50px;
+  }
+  .template-index .feature-row h2.h1 p {
+       color: #000;
+       text-align: center;
+       font-size: 20px;
+       font-style: normal;
+       font-weight: 300;
+       line-height: 20px;
+       letter-spacing: -0.6px;
+       text-transform: uppercase;
+  }
+  .inner_desc_ele {
+    display: none;
+  }
+  .rnw-event-travel-sec-col_right-content .rt_event,
+  .rnw-event-travel-sec-col_right-sub-content svg {
+    display: none;
+  }
+  .rnw-fundraise-main {
+    padding-top: 0;
+  }  
+  .rnw-event-travel-sec-col_right-content h2 {
+    margin-bottom: 10px;
+  }
+  .route-map-image .rte {
+    color: var(--rnw-dark-gray, #6B6B6B);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px; /* 157.143% */
+    max-width: 80%;
+    margin-bottom: 10px;
+  }
+  /* .rnw-columns-content-sec h2:before,
+  .event-price-clmn h2:before,
+  .rnw-event-travel-sec-col_right-content h2:before,
+  .rnw-eco-water-sec h2:before,
+  .rnw-fundraise-sec h2:before {
+    content: "";
+    position: absolute;
+    background-image: url(https://cdn.shopify.com/s/files/1/0274/5994/4471/files/double_lines_b.svg?v=171897472883);
+    background-size: contain;
+    width: 14px;
+    height: 14px;
+    left: 0;
+    top: 7px;
+  }   */
+  .rnw-columns-content-sec h2,
+  .event-price-clmn h2,
+  .rnw-event-travel-sec-col_right-content h2,
+  .rnw-fundraise-sec h2,
+  .rnw-eco-water-sec h2 {
+      position: relative;
+      /* padding-left: 20px; */
+      width: 100%;
+  }
+  .desc_inner_wrp .dflex_wrp+.rte p {
+    color: var(--rnw-bf-dark-3, #232323);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 26px; /* 162.5% */
+  }
+  .desc_inner_wrp .rte {
+    padding-top: 20px;
+    padding-bottom: 30px;
+    margin: 0;
+  }
+  .desc_inner_wrp {
+    max-width: 100%;
+  }
+  .desc_inner_wrp .rte div {
+    margin: 0;
+  }
+  .collapse_container .rnw-prizes-leftcolumn-icon-text {
+    padding-top: 20px;
+  }
+  .collapse_container .rte {
+    padding-bottom: 30px;
+  }
+  .collapse_container .rnw-prizes-rightcolumn-contentbox-main {
+    padding-top: 20px;
+  }
+  .rnw-event-travel-sec-col_right-content .rt_event {
+    padding-bottom: 30px;
+  }
+  .inner_desc_ele {
+    padding-top: 20px;
+    padding-bottom: 30px;
+  }  
+  .inner_desc_ele p {
+    margin: 0;
+  }  
+  .rnw-fundraise-sec .rte_event {
+    padding-top: 20px;
+    padding-bottom: 15px;
+  }
+
+  .template-index .custom-content-wrapper {
+    background: #F7F7F7!Important;
+    padding: 25px 0px 15px 0;
+  }
+  footer .collapsible-trigger-btn {
+      font-size: 16px;
+      line-height: 28.084px;
+      font-weight: 500;
+  }
+  footer .footer__item-padding .h4 {
+      color: #FFF;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 28.084px;
+      text-transform: uppercase;
+  }
+
+  /* EXTRA */
+  .demo-gallery a {
+    margin: 0;
+  }
+  .rnw-prizes-rightcolumn-contentbox {
+    padding: 15px 20px;
+  }  
+  .rnw-prizes-rightcolumn-contentbox {
+    width: calc(50% - 9px);
+    position: relative;
+  }
+  span.club-runner {
+    font-size: 14px;
+    line-height: 16px;
+  }
+  .pricing {
+    color: var(--black-copy, #000);
+    text-align: center;
+    font-size: 44px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 31.736px;
+  }
+  span.club-runner p {
+    margin: 0;
+    line-height: normal;
+  }
+  .rnw-prizes-rightcolumn span {
+    color: var(--rnw-bf-dark-3, #232323);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24.595px;
+  }
+  span.recommen {
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    bottom: auto;
+    top:0;
+    justify-content: center;
+  }  
+  .rnw-prizes-rightcolumn a.button {
+    width: 100%;
+  }
+  .rnw-race-topbanner-bottomsec-child.infoindex-4,
+  .rnw-race-topbanner-bottomsec-child.infoindex-5 {
+    width: calc(50% - 24px);
+  }  
+  .rnw-race-topbanner-bottomsec {
+    align-items: center;
+  }
+  .rnw-fundraise-main {
+    padding-bottom: 0;
+  } 
+  .logo_list_wrapper .logo-bar {
+    margin: 0;
+  }  
+  .logo_list_wrapper {
+    padding-top: 40px;
+  }
+  .footer__social li:last-child {
+    margin: 0;
+  }
+  .template-index footer .collapsible-trigger-btn {
+    font-weight: 500;
+  }
+  .template-product ul.product__media-list {
+    gap: 0 !important;
+  }
+  .template-product .product__media-list .product__media-item {
+    width: 100%;
+  }
+  product-recommendations h3.section-header__title {
+    font-size: 20px;
+  }
+  .ele-collection-slider.owl-carousel .owl-stage {
+    padding-left: 0 !important;
+  }
+  .subcollections-render-wrapper .page-width {
+    padding-right: 0;
+  }
+  .subcollections-render-wrapper .subcollections-render {
+    padding-top: 0;
+    padding-bottom: 40px;
+  }
+  body .boost-sd__product-list-grid--4-col.boost-sd__product-list--margin .boost-sd__product-item {
+    width: calc(50% - 12px);
+    margin-left: 6px;
+    margin-right: 6px;
+  }
+  .search_form.drawer_menu_search_form {
+    padding: 0;
+  }
+  .search_form.drawer_menu_search_form input {
+    border: none;
+    border-bottom: 1px solid #B9B9B9;
+  }
+  .search_form.drawer_menu_search_form .btn--search {
+    padding-left: 0;
+    left: 0;
+  }
+  .search_form.drawer_menu_search_form input {
+    padding-left: 24px;
+  }
+  
+  body .drawer__header {
+    border: none;
+  }
+  .featured_collections_list.rotate_heading h2.section-header__title {
+    font-size: 20px;
+  }
+  .announcement-slider__slide, 
+  .announcement-slider__slide .announcement-text {
+    font-size: 12px;
+    letter-spacing: 0.12px;
+    line-height: 20px;
+  }
+  .owl-item .collection-item--below .collection-item__title span {
+    font-size: 14px;
+  }
+  p.mobile_rotate_text.medium-up--hide {
+    color: var(--rnw-green, #1FD31B);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 18.892px; /* 94.458% */
+    letter-spacing: -0.4px;
+    text-transform: uppercase;
+    margin: 0;
+    margin-bottom: 8px;
+  }
+  .rnw-event-travel-sec ul.tabs {
+    display: flex;
+    gap: 0;
+  }  
+  .rnw-event-travel-sec .tab-content {
+    min-height: auto;
+  }  
+  .rnw-event-travel-sec ul.tabs li {
+    flex: 1;
+    border-left: 0;
+    border-bottom: 2px solid #bbb;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rnw-event-travel-sec-col_left h2 {
+    font-size: 16px;
+    letter-spacing: -.48px;
+  }
+  .no-image-banner-event .content-info-banner {
+    padding: 0;
+  }
+  .no-image-banner-event .page-width {
+    padding: 0;
+  }
+  .no-image-banner-event .section-header {
+    padding: 0 17px;
+  }  
+  .block-info {
+    width: 100%;
+    padding: 30px;
+  }
+  .cart__item-sub.cart__item-row {
+    margin-bottom: 10px;
+  }  
+  .drawer__footer .cart__item-row.text-center {
+    margin-bottom: 10px;
+  }  
+  .cart__checkout-wrapper {
+    margin-top: 10px;
+  }
+  .content-info-banner .owl-item a {
+    width: 100%;
+    padding: 10px 6px;
+    font-size:12px;
+  }
+  .content-info-banner {
+    padding: 0;
+  }  
+  .content-info-banner h2,.content-info-banner .rte {
+    padding: 0 40px;
+    text-align: center;
+  }
+  .temp-suffix-event-information h1.section-header__title, 
+  .temp-suffix-event-faqs h1.section-header__title {
+    font-size: 20px;
+  }
+  .temp-suffix-event-faqs header.section-header h2 {
+    text-align: center;
+    justify-content: center;
+  }
+  .rnw-elite-entry-section {
+    padding: 0;
+  }  
+  .rnw-elite-entry-col {
+    width: 100%;
+  }  
+  .rnw-prizes-image-section {
+    width: 100%;
+  }  
+  .rnw-prizes-section-section {
+    padding: 0;
+  }  
+  .rnw-prizes {
+    width: 100%;
+    padding: 20px 0;
+  }
+  .rnw-prizes-bonus-section {
+    margin: 0;
+    padding: 30px;
+  }
+  .rnw-prizes-sec ul {
+    margin: 0;
+    padding: 0 20px;
+  }
+  .section-header.elite-entry-title {
+    margin-top: 50px;
+    margin-bottom: 0;
+  }  
+  .section-header.elite-entry-title h1 {
+    font-size: 20px;
+    margin: 0;
+  }  
+  .rnw-elite-entry-section-heading span {
+    font-size: 18px;
+  }  
+  .rnw-elite-entry-left-col-bottom-sec {
+    gap: 10px;
+  }  
+  .rnw-elite-entry-col {
+    padding: 30px;
+  }  
+  .rnw-elite-entry-race-detail-main {
+    width: calc(100% - 62px);
+    justify-content: space-between;
+  }  
+  .rnw-elite-entry-left-col-bottom-sec {
+    width: 100%;
+  }  
+  .case-soldout .rnw-elite-entry-race-detail-main {
+    width: 100%;
+  }  
+  .case-soldout .rnw-elite-entry-inner-lower-content:after {
+    right: -20px;
+  }  
+  .case-soldout {
+    padding-bottom: 50px;
+  }  
+  .rnw-prizes-sec ul li:first-child {
+    width: 100%;
+  }  
+  .rnw-prizes-sec ul li {
+    width: 50%;
+  }  
+  .temp-suffix-event-elite-entry .rnw-prizes-sec {
+    gap: 20px 0;
+  }
+  .rnw-prizes-sec.rnw-prizes-sec-header {
+    margin-bottom: 20px;
+  }  
+  .rnw-prizes-bonus-left-column {
+    width: 100%;
+  }  
+  .rnw-prizes-bonus-left-column h2 {
+    padding: 0;
+  }  
+  .rnw-prizes-bonus-left-column p {
+    padding: 0;
+  }  
+  .rnw-prizes-bonus-right-column {
+    width: 100%;
+  }  
+  .bonus-table-content ul li:first-child {
+    width: 100%;
+  }  
+  .bonus-table-content ul li {
+    padding: 0 !important;
+    width: 50%;
+  }  
+  .bonus-table-content {
+    gap: 15px 0;
+  }
+  .content-info-banner h2 {
+    font-size: 20px;
+  }
+  .w-36,.w-28 {
+    width: 100%;
+  }
+  
+  h2.rnw-result-photo-media.dnone {
+    display: none;
+  }
+  .rnw-result-photo-media-main {
+    padding-top: 0;
+    margin-bottom: 0;
+  }
+  h2.rnw-result-photo-media {
+    color: var(--black-copy, #000);
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 120% */
+    text-transform: uppercase;
+    margin: 50px 0;
+  }
+  .temp-suffix-event-charity-community .theme-block h2 {
+    font-size: 20px;
+    line-height: normal;
+  }  
+  .image-list-inner-content,
+  .five_per_row .image-list-inner-content {
+    width: calc(50% - 8px);
+  }  
+  .image-list-inner {
+    gap: 16px;
+  }
+  .temp-suffix-event-information .table-wrapper {
+    padding: 20px;
+  }  
+  table.texttablecentered.striped.rounded.aligncenter {
+    table-layout: auto;
+  }
+  .temp-suffix-event-information .table-wrapper {
+    transform: rotateX(180deg);
+  }
+  .temp-suffix-event-information .table-wrapper table {
+    transform: rotateX(180deg);
+  }
+  .temp-suffix-event-information .table-wrapper::-webkit-scrollbar {
+    height: 4px
+  }
+  .temp-suffix-event-information .page-content .rte.rte--nomargin h2 {
+    font-size: 20px;
+  }
+      .rnw-gait-analysis-section-top-content h2 {
+        font-size: 20px;
+    }
+    .rnw-gait-analysis-section-button a {
+        width: 100%;
+    }
+    .rnw-gait-analysis-section-button {
+        max-width: 100%!Important;
+        width: 100%;
+        gap: 10px;
+    }
+    .rnw-gait-analysis-upper-image img {
+        max-width: 100%;
+    }
+    .rnw-gait-analysis-content-columns h2,
+  .rnw-gait-analysis-content-columns h2 p {
+        font-size: 20px;
+        line-height: 28px;
+        text-align: center;
+        padding: 20px 0;
+    }
+    .rnw-gait-analysis-content-column {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+    }
+    .rnw-gait-analysis-content-left-column,
+  .rnw-gait-analysis-content-right-column {
+        width: 100%;
+    }
+    .rnw-gait-analysis-child-content-button a {
+        width: 100%;
+    }
+    .rnw-gait-analysis-icon-content {
+        width: calc(50% - 11px);
+        padding: 28px;
+    }
+    .rnw-gait-analysis-icon-content span {
+        font-size: 12px;
+        line-height: 16.48px;
+    }
+    .rnw-gait-analysis-icon-content h2 {
+        font-size: 16px;
+        line-height: 18.834px;
+        margin: 0;
+    }
+    .rnw-gait-analysis-column-icon-content {
+        padding-bottom: 15px;
+    }
+    .rnw-gait-analysis-steps p {
+        text-align: left;
+    }
+    .rnw-gait-analysis-child-content-main {
+        text-align: left;
+    }
+    .rnw-gait-analysis-section-top-content {
+        padding-top: 40px;
+    }
+    .analysis-upper-image {
+        display: none;
+    }
+  .rnw-gait-analysis-image-with-text {
+    flex-direction: column-reverse;
+    padding-top: 50px;
+  }
+  .rnw-gait-analysis-image-with-text-img {
+      width: 100%;
+  }
+  .rnw-gait-analysis-image-with-text-section {
+      width: 100%;
+      padding: 35px;
+  }
+  h2.rnw-gait-analysis-image-with-text-heading {
+      color: var(--rnw-bf-dark-3, #232323);
+      text-align: center;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 21px;
+      text-transform: uppercase;
+    text-align: left;
+  }
+  .rnw-gait-analysis-image-with-text-section-main {
+      padding: 0;
+  }
+  .image-with-text-section {
+      width: 100%;
+  }
+  .rnw-gait-analysis-image-with-text-txt {
+      padding: 0;
+  }
+  .rnw-gait-analysis-section {
+    padding-top: 0;
+  }  
+  .rnw-gait-analysis-upper-images {
+    padding-bottom: 40px;
+  }  
+  .rnw-gait-analysis-content-column {
+    margin-top: 30px;
+  }  
+  .rnw-gait-analysis-steps {
+    padding: 30px 0;
+  }  
+  .rnw-gait-analysis {
+    padding-bottom: 80px;
+  }
+  .rnw-gait-analysis-image-with-text-section-main {
+    padding-top: 20px;
+  }
+  .dnone+.inner-content-race-result-wrapper {
+    padding: 40px 20px;
+  }
+  .temp-suffix-about-us .rnw-race-topbanner-uppersec-in {
+    flex-direction: column;
+  }  
+  .temp-suffix-about-us .rnw-race-topbanner-image {
+    padding: 0;
+    padding-top: 40px;
+  }  
+  .temp-suffix-about-us .rnw-race-topbanner-midsec {
+    padding-top: 40px;
+  }  
+  .content_wrap, 
+  .iframe_contact {
+    width: 100%;
+  }  
+  .content_wrap .rte {
+    padding: 0;
+  }  
+  .rte.contact-address ul {
+    width: 100%;
+  }  
+  .rte.contact-address .rte {
+    width: 100%;
+  }  
+  .item.mteam {
+    width: calc(50% - 10px);
+  }
+  .rte.btre {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .temp-suffix-about-us .rnw-race-topbanner-sec .rte {
+    font-size: 14px;
+  }
+  .temp-suffix-event-faqs h2.section-header__title {
+    font-size: 20px;
+  }
+  .rnw-elite-entry-race-detail span {
+    font-weight: 500;
+  }
+  .rnw-prizes li span {
+      font-size: 18px;
+  }
+  .dlflex-img-content.btm {
+      flex-direction: column;
+  }
+  .content_wrp {
+      width: 100%;
+  }
+  .content_wrp a.button.btn {
+      width: 100%;
+      padding: 12px 0;
+  }
+  .temp-suffix-event-information .table-wrapper th {
+      font-size: 13px;
+      font-weight: 500;
+  }
+  .temp-suffix-event-information .table-wrapper td {
+      font-size: 13px;
+  }
+  .bottom_gait-analysis_content .rte {
+    width: 100%;
+  }  
+  .right_side_info {
+    width: 100%;
+  }  
+  .right_side_info ul {
+    max-width: 100%;
+  }  
+  .bottom_gait-analysis_content {
+    padding-top: 30px;
+    gap: 20px;
+  }  
+  .rnw-gait-analysis {
+    padding-bottom: 0;
+  }
+  .rnw-gait-analysis-content-columns h2 p {
+    max-width: 230px;
+    margin: 0 auto;
+    padding-bottom: 0;
+  }
+  .rnw-gait-analysis.gait-banner:after {
+    height: 70%;
+  }
+  div#insta-feed h2 {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 50px;
+  }  
+  div#insta-feed h2:after {
+    font-size: 16px;
+    bottom: -24px;
+    top: auto;
+    left: 0;
+  }
+  .template-index .flex-grid__item--33 .promo-grid__text h2.rte--block.rte--strong {
+    font-size: 18px;
+  }
+  div#insta-feed {
+    padding-top: 60px;
+    padding-bottom: 20px;
+  }
+  .site-footer .grid__item[data-type="logo_social"]:after {
+    border: none;
+  }
+  .contact-info-wrapper {
+    width: 100%;
+  }  
+  .contact-form-inner-wrapper {
+    width: 100%;
+    padding: 40px 20px;
+  }
+  .contact-info-wrapper {
+    text-align: center;
+  }  
+  .rte.contact-address ul li {
+    align-items: center;
+    justify-content: center;
+  }
+  .contact-form-wrapper .section-header.contact-page-header h1 {
+    font-size: 16px;
+  }  
+  .index-section-cnt {
+    padding: 30px 0;
+  }
+  .contact-form-inner-wrapper {
+    background: transparent;
+    padding: 0;
+  }
+  body .form-vertical input::placeholder,
+  body .form-vertical input,
+  body .form-vertical select, 
+  body .form-vertical textarea {
+    margin-bottom: 16px;
+    color: var(--rnw-dark-gray, #6B6B6B);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .contact-form button {
+    width: 100%;
+  }
+  .contact-form-inner-wrapper .section-header {
+    display: none;
+  }
+  .dflex_how_to_find {
+    text-align: center;
+    gap: 30px;
+    flex-direction: column-reverse;
+  }
+  .iframe_contact h2 {
+    color: #000;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .temp-suffix-delivery-options.temp-suffix-retail-informations .section-header {
+    margin-top: 10px;
+  }  
+  .temp-suffix-retail-informations .section-header h2 {
+    font-size: 20px;
+  }
+  .temp-suffix-delivery-options .rteinfo {
+    padding-bottom: 60px;
+  }
+  .owl-item .slider-text-image-column .rte {
+    min-height: 200px;
+  }
+  
+  .collection-hero__text-wrapper {
+    width: 100%;
+  }  
+  .collection_image {
+    display: none;
+  }
+  h1.collection-hero__title {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .collection-hero__text-wrapper .Rte {
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 24px; /* 171.429% */
+  }
+  a.readless, a.readmore {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 24px; /* 171.429% */
+  }
+  button#boost-sd__filter-tree-toggle-button {
+    padding: 10px 14px;
+  }    
+  .boost-sd__alternative-product-container {
+    display: none;
+  }  
+  body .boost-sd__product-item:hover:before {
+    height: 100%;
+    top: -16px;
+  }
+  button.btn.btn--full.add-to-cart.btn--secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    min-height: 44px;
+  }
+  .variant-input-wrap label {
+    min-width: 16.66%;
+  }
+  .account-login-image {
+    display: none;
+  }  
+  .account-login-wrapper {
+    width: 100%;
+    padding: 50px 0;
+  }
+  .temp-suffix-event-faqs .collapsible-content.collapsible-content--all {
+    padding: 0;
+  }
+  label.mob_only_label.mnedium-up--hide {
+    color: var(--rnw-dark-gray, #6B6B6B);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px; /* 200% */
+    padding: 0 20px;
+    text-transform: inherit !important;
+    margin: 0;
+    }
+  .rnw-prizes-bonus-left-column h2 {
+    color: var(--black-copy, #000);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin: 0;
+    text-transform: inherit;
+  }
+  .template-product .collapsible-content.collapsible-content--all {
+    padding: 0;
+  }
+  body ol.flickity-page-dots .dot {
+    transition: 1s all;
+    transition-timing-function: linear;
+  }
+  .template-index .rnw-nxt-race-main {
+    display: none;
+  }
+  /* body .boost-sd__product-item:hover .onhoverinfo_boost_ele {
+    border-bottom: 0;
+  } */
+  body .boost-sd__product-title {font-size: 12px;}
+  body .boost-sd__product-item:hover .onhoverinfo_boost_ele {
+    min-height: 106px;
+  }
+  .rnw-race-topbanner-uppersec-in-content {
+    margin-top: 30px;
+  }
+  body .boost-sd__product-item:hover .boost-sd__product-title {
+   overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+   -webkit-line-clamp: 3; /* number of lines to show */
+           line-clamp: 3;
+   -webkit-box-orient: vertical;
+  }
+  .boost-sd__product-item:hover {
+    flex-direction: unset;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .modal_team .content .img {
+    width: 100%;
+    height: auto;
+    height: 200px;
+  }  
+  .modal_team .content .rte {
+    width: 100%;
+    max-height: 300px;
+    padding-left: 20px;
+  }  
+  .modal_team .content .rte h3 {
+    margin: 0;
+    margin-top: 10px;
+  }  
+  .modal-wrapper-team.open .modal_team {
+    max-width: 80%;
+  }  
+  .modal_team .content {
+    height: auto;
+    overflow: hidden;
+    max-height: 520px;
+  }  
+  .modal_team .btn-close {
+    position: absolute;
+  }
+  .modal_team .btn-close:before, 
+  .modal_team .btn-close:after {
+    background: #000000;
+  }
+  .modal_team img.small--meet-the-team {
+    max-height: 200px;
+  }
+  .temp-suffix-about-us .rnw-race-topbanner-uppersec:after {
+    content: none;
+  }
+  h2.banner__heading.inline-richtext p {
+    font-size: 35px;
+    text-align: center;
+  }  
+  .hero__link {
+    text-align: center;
+  }
+  .buttons-wrapper-event_inner {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .template-blog .grid__item.featured_product_blog {
+    width: 100%;
+  }
+  .template-blog .grid__item.small--one-third {
+    width: 100%;
+  }
+  .template-blog .grid__item.small--two-thirds {
+    width: 100%;
+  }
+  .blog_content {
+    left: 40px;
+  }
+  body .article__grid-image {
+    margin-bottom: 6px;
+  }
+  .template-blog h1.section-header__title {
+    color: #1FD31B;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  
+  .template-blog h1.section-header__title+h2 {
+    color: var(--black-copy, #000);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  
+  .template-blog nav.breadcrumb {
+    display: none;
+  }
+  .grid__item.medium-up--one-third.first_index_blog .grid {
+    gap: 20px 0;
+    flex-wrap: wrap;
+  }  
+  .grid__item.medium-up--one-third.first_index_blog .grid .grid__item {
+    width: 100%;
+  }
+  .featured_blog_top_section {
+    padding-bottom: 40px;
+  }
+  .template-blog .grid__item a.article__title p {
+    display: block !important;
+    width: 100%;
+    position: unset;
+  }
+  .article__grid-meta {
+    margin-bottom: 6px;
+  }
+  .template-blog h1.section-header__title+h2 {
+    margin-bottom: 40px;
+  }
+  .ele-collection-slider .owl-nav button.owl-next {
+    right: 15px;
+  }
+  body .boost-sd__instant-search-results--mobile-style1.boost-sd__instant-search-results--product-type-grid .boost-sd__suggestion-queries-item-product--left:before {
+    padding-top: 100%;
+  }
+  .add-to-cart.btn--secondary {
+    font-size: 14px;
+  }
+  .lgogo_heading_wrapper_in {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    bottom: 5px;
+    gap: 20px;
+  }
+  div#NavDrawer {
+    background: #272727d9;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }  
+  div#NavDrawer .mobile__nav ul {
+    background: transparent;
+  }  
+  div#NavDrawer .mobile__nav li a {
+    color: #ffffff !important;
+  }  
+  div#NavDrawer .drawer__close button {
+    color: #ffffff;
+  }
+  a.mobile-nav__link.account-drawer-link {
+    background: #ffffff;
+  }  
+  .mobile-nav__social li.mobile-nav__social-item a {
+    color: #ffffff;
+  }
+  .mobile__nav ul {
+    opacity: 0;
+  }  
+  .mobile__nav ul.active {
+    opacity: 1;
+  }
+  div#NavDrawer .mobile__nav li a path {
+    stroke: #ffffff;
+  }
+  .mobile__nav nav ul.second-level,
+  .mobile__nav nav ul.third-level {
+    top: 15px;
+  }
+  .mobile__nav nav a.back__menu {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .temp-suffix-featured-brand h1.collection-hero__title {
+    padding-bottom: 15px;
+  }
+  .temp-suffix-events .featured_event_wrapper {
+    display: none;
+  }
+  span.boost-sd__filter-tree-toggle-button-icon svg path {
+    fill: #ffffff;
+  }
+.mobile__nav nav ul.first-level {
+  padding-bottom: 90px;
+}
+#shopify-section-template--25492915683711__videobanner_4XYqDB h3 {
+  text-align: center;
+}
+.custom_style_caro_wrapper .page-width {
+  padding-right: 0;
+}
+
+.custom_style_caro_wrapper .section-header {
+  padding-right: 17px;
+}
+
+.custom_style_caro_wrapper .owl-nav {
+  right: 17px;
+}
+ 
+
+.rnw-elite-entry-col:nth-child(3) .rnw-elite-entry-left-col-bottom-sec.left-col-bottom-sec {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rnw-elite-entry-col:nth-child(3) .rnw-elite-entry-race-detail {
+  padding: 0;
+}
+.rnw-elite-entry-col:nth-child(3) .rnw-elite-entry-race-detail-main {
+  width: 100%;
+}
+
+.rnw-elite-entry-left-col-bottom-sec {
+  padding: 15px;
+}
+
+.case-soldout .rte {
+  padding: 0 15px;
+}
+
+.case-soldout .rnw-elite-entry-inner-lower-content {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
+.rnw-elite-entry-race-detail:first-child {
+  padding: 0;
+}
+.collection-filter .filter_toggle {
+    display: none;
+}
+
+.selected_filters {
+    display: none !important;
+}
+
+.product_filter_wrapper .grid.grid--uniform {
+    width: 100% !important;
+}
+
+.template-collection .grid__item_medium-up--four-fifths.grid__item--content {
+    padding-left: 17px;
+}
+.arne-color-swatch-element {
+    padding: 0;
+}
+
+.template-collection .arne-color-swatch-element, .template-search .arne-color-swatch-element {
+    width: calc(16.66% - 5px);
+}
+
+.template-collection .arne-color-swatch-containers, .template-search .arne-color-swatch-containers {
+    gap: 4px;
+}
+.collection-filter .btn, .collection-filter select {
+    font-size: 14px !important;
+    width: auto;
+}
+.h2.drawer__title {
+    font-size: 14px;
+    font-style: normal;
+}
+body .collection-filter__item {
+    margin: 0;
+}
+body .collection-filter {
+    background: #ffffff;
+}
+.collection-filter {
+    top: 60px !important;
+    padding-top: 5px;
+    z-index: 6;
+}
+.template-collection ul.list-unstyled.d-flex li {
+    font-size: 11px;
+}
+.grid-product__content {
+    padding: 6px;
+}
+ul.list-unstyled.d-flex.flex-wrap.align-items-center.m-0 {
+    position: relative;
+    z-index: 2;
+}
+.filter-form ul.no-bullets.tag-list {
+    max-height: 220px;
+    overflow: auto;
+    padding-bottom: 15px;
+}
+
+}

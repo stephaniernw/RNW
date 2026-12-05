@@ -1,0 +1,153 @@
+<div class="contact-form-wrapper" {% if section.settings.bg %}style="background: {{ section.settings.bg }};"{% endif %}>
+  <div class="index-section-cnt">
+    <div class="page-width{% if section.settings.narrow_column %} page-width--narrow{% endif %}">
+      <div class="contact-inner-wraooer">
+        <div class="contact-info-wrapper">  
+          <div class="section-header contact-page-header">
+            <h1>Contact</h1>
+          </div>
+          <div class="rte contact-address">
+            <ul>
+              <li><img src="{{ 'email_b.svg' | asset_url }}" /><span>{{ section.settings.email }}</span></li>
+              <li><img src="{{ 'address_b.svg' | asset_url }}" /><span>{{ section.settings.add }}</span></li>
+            </ul>
+            <div class="rte timing-info">
+              <b>Opening Hours:</b><br/>
+              <span>Monday</span>: Saturday: 9:30am - 5:30pm<br/>
+              <span>Sunday</span>: 10:00am - 4:00pm
+            </div>
+          </div>
+
+          {% if section.settings.btnurl %}
+            <a href="{{ section.settings.btnurl }}" class="btn button contact-get-direction-btn">GET DIRECTIONS</a>
+          {% endif %}
+        </div>
+
+        <div class="contact-form-inner-wrapper">
+          {%- if section.settings.title != blank -%}
+            <div class="section-header">
+              <h2 class="section-header__title">
+                {{ section.settings.title }}
+              </h2>
+              {%- if section.settings.text != blank -%}
+                <div class="rte section-header__rte">{{ section.settings.text }}</div>
+              {%- endif -%}
+            </div>
+          {% endif %}
+      
+          <div class="form-vertical">
+            {%- assign form_id = 'contact-' | append: section.id -%}
+            {%- form 'contact', id: form_id -%}
+      
+              {%- if form.posted_successfully? -%}
+                <p class="note note--success">
+                  {{ 'contact.form.post_success' | t }}
+                </p>
+              {%- endif -%}
+      
+              {{ form.errors | default_errors }}
+      
+              <div class="grid grid--small">
+                <div class="grid__item medium-up--one-half">
+                  <input type="text" id="ContactFormName-{{ section.id }}" class="input-full" placeholder="Name" name="contact[name]" autocapitalize="words" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+                </div>
+                {%- if section.settings.show_phone -%}
+                   <div class="grid__item medium-up--one-half">
+                    <input type="tel" id="ContactFormPhone-{{ section.id }}" class="input-full" placeholder="Phone Number" name="contact[phone]" pattern="[0-9\-]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+                   </div>
+                {%- endif -%}
+              </div>
+              <input type="email" id="ContactFormEmail-{{ section.id }}" class="input-full" placeholder="Email" name="contact[email]" autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+              <textarea rows="5" id="ContactFormMessage-{{ section.id }}" class="input-full" placeholder="Message" name="contact[body]">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+      
+              <button type="submit" id="contact-form-submit-{{ section.id }}" class="btn">
+                {{ 'contact.form.send' | t }}
+              </button>
+      
+              {% comment %}
+                Remove the following three lines of code to remove the note
+                about being protected by Google's reCAPTCHA service.
+                By removing it, the small reCAPTCHA widget will appear in the
+                bottom right corner of the page.
+              {% endcomment %}
+              {{ 'shopify.online_store.spam_detection.disclaimer_html' | t }}
+      
+            {%- endform -%}
+          </div>
+      </div>
+    </div>
+      
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "class": "index-section-cnt-wrapper",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background"
+    },
+    {
+      "type": "url",
+      "id": "btnurl",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "mob",
+      "label": "Mobile",
+      "default": "01625 528887"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "run@runnorthwest.co.uk"
+    },
+    {
+      "type": "text",
+      "id": "add",
+      "label": "Address",
+      "default": "2 St Ann's Parade, Wilmslow, SK9 1HG"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.contact-form.settings.content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.contact-form.settings.title.label",
+      "default": "Contact us"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.contact-form.settings.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "t:sections.contact-form.settings.show_phone.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow_column",
+      "label": "t:sections.contact-form.settings.narrow_column.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.contact_form.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.popups"]
+  }
+}
+{% endschema %}

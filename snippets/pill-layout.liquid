@@ -1,0 +1,58 @@
+{% if collection.metafields.custom.pill_layout_collections != blank %}
+<div class="subcollections-render-wrapper">
+<!--   <h2>Customers also looked for</h2> -->
+<div class="page-width">
+        {% if collection.template_suffix == 'featured-brand' %}
+                  <h1 class="collection-hero__title">
+                    {{- collection.title | escape -}}
+                  </h1>
+        {% endif %}
+  <div class="subcollections-render">
+    <div class="ele-field ele-field__brands ele-field__type--field-collection-json">
+      <div data-size="{{ collection.metafields.custom.pill_layout_collections.size }}" class="ele-collection-slider owl-carousel owl-theme">
+        {% for item in collection.metafields.custom.pill_layout_collections.value %}
+          <div class="fc-item fc-index--{{ forloop.index0 }}">
+            {% if item != blank %}
+              {% assign pillLabel = collection.metafields.custom.pills_layout_titles.value %}
+              <div class="pilllayout field__sub-collection-title">
+                <div class="ele-field--value">
+                  <a href="{{ item.url }}">{{ pillLabel[forloop.index0] | default: item.title }}</a>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+  
+<script>
+  $(document).ready(function() {   
+    $('.ele-collection-slider').owlCarousel({
+      margin:10,
+      nav:true,
+      dots:false,
+      lazyLoad:true,
+      autoplay: true,
+      loop:false,
+      autoWidth:true,
+      autoplayHoverPause: true,
+      responsive:{
+        0:{
+          items: 2,
+          nav: true,
+          stagePadding: 15
+        },
+        600:{
+          items: 3
+        },
+        1000:{
+          items: 8
+        }
+      }
+    });
+  });
+</script>
+{% endif %}

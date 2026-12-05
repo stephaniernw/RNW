@@ -1,0 +1,98 @@
+<div class="event-information-banner">
+  <div class="img-content-wrapper-info-banner{% if section.settings.img == blank %} no-image-banner-event{% endif %}">
+    {% if section.settings.img != blank %}
+    <div class="img-info-banner">
+      <img src="{{ section.settings.img | img_url: 'master' }}" class="small--hide" />
+
+      {% assign mimg = section.settings.img %}
+      {% if section.settings.mimg != blank %}
+        {% assign mimg = section.settings.mimg %}
+      {% endif %}
+      <img src="{{ mimg | img_url: 'master' }}" class="medium-up--hide" />
+    </div>
+    {% endif %}
+    <div class="page-width">
+        {% if section.settings.show %}
+          <div class="section-header">
+            <h2>{{ page.title }}</h2>
+          </div>
+        {% endif %}
+      <div class="content-info-banner">
+        {% if section.settings.title != blank %}
+          <h2>{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.desc != blank %}
+        <div class="rte">
+          {{ section.settings.desc }}
+        </div>
+        {% endif %}
+
+        <ul class="info-tabs">
+          {% assign pagehandle = page.handle %}
+          {% for block in section.blocks %}
+            {% assign url = block.settings.page %}
+            <li class="info-block-list-item{% if url contains pagehandle %} active{% endif %}" index_number="{{ forloop.index }}"><a href="{{ block.settings.page }}">{{ block.settings.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Event Information Banner",
+    "presets": [
+      {
+        "name": "Event Information Banner"
+      }
+    ],
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show",
+        "label": "Show page title"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "EVENT INFORMATION"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc",
+        "default": "<p>If you qualify for one of our free elite entries please contact run@runnorthwest.co.uk with details (plus a link to the result/Power of 10)</p>"
+      },
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mimg",
+        "label": "Mobile Image"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "info",
+        "type": "text",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "url",
+            "id": "page",
+            "label": "Page"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

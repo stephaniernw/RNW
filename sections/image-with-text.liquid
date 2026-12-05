@@ -1,0 +1,109 @@
+<div class="rnw-nxt-race-main">
+  <div class="page-width">    
+    <div class="rnw-nxt-race-sec">      
+      <div class="rnw-nxt-race-sec-img-column">        
+        <div class="rnw-nxt-race-sec-img">
+          <img src="{{section.settings.image | img_url:'master'}}">
+          <p>{{section.settings.subtextt}}</p>
+        </div>
+        <div class="rnw-nxt-race-sec-content">
+          <div class="rnw-nxt-race-sec-content-inner">
+            <p class="mobile_rotate_text medium-up--hide">{{section.settings.subtextt}}</p>
+            <h2>{{section.settings.title}}</h2>
+            <div class="rte">{{section.settings.subtext}}</div>
+            {% unless section.settings.btn == blank %}
+            <a href="{{ section.settings.btnurl }}" class="btn btn--primary btnbook_now">{{ section.settings.btn }}</a>
+            {% endunless %}
+
+            {% unless section.settings.lbtn == blank %}
+            <a href="{{ section.settings.lbtnurl }}" class="btn--link btnlink">
+              <span>{{ section.settings.lbtn }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" viewBox="0 0 11 12" fill="none">
+                <path d="M0.503906 10.832L10.168 1.16797" stroke="black" stroke-width="0.878551"/>
+                <path d="M10.1681 8.19638V1.16797H3.13965" stroke="black" stroke-width="0.878551"/>
+              </svg>
+            </a>
+            {% endunless %}
+          </div>
+        </div>
+      </div>
+      
+      <div class="rnw-nxt-race-sec-column images-column">
+        <div class="rnw-nxt-race-sec-iimg left_img">
+          <img src="{{section.settings.image2 | img_url:'master'}}">
+        </div>
+        <div class="rnw-nxt-race-sec-iimg right_img">
+          <img src="{{section.settings.image3 | img_url:'master'}}">
+        </div>
+      </div>
+                
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Image with text",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "image"
+      },
+      {
+        "type": "text",
+        "id": "subtextt",
+        "label": "Rotating text"
+      },
+      {
+        "type": "text",  
+        "id": "title",  
+        "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "subtext",
+        "label": "Description"
+      },
+      {
+        "type": "image_picker",
+        "id": "image2",
+        "label": "Image 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "image3",
+        "label": "Image 2"
+      },
+      {
+        "type": "text",
+        "id": "btn",
+        "label": "Button Text",
+        "default": "BooK NOW"
+      },
+      {
+        "type": "url",
+        "id": "btnurl",
+        "label": "Button URL"
+      },
+      {
+        "type": "text",
+        "id": "lbtn",
+        "label": "Link Text",
+        "default": "See ALL EVENTS"
+      },
+      {
+        "type": "url",
+        "id": "lbtnurl",
+        "label": "Link URL"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Image with text",
+        "category":"Text layout"
+      }
+    ]
+  }
+{% endschema %}

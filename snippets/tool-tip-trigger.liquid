@@ -1,0 +1,18 @@
+{% if content != blank %}
+  <tool-tip-trigger class="tool-tip-trigger" data-tool-tip="{{ context }}">
+    <div class="tool-tip-trigger__title">{{ title }}</div>
+    <span
+      class="tool-tip-trigger__content"
+      data-tool-tip-content=""
+    >
+      {% if pssizemeta != blank %}      
+        <img src="{{ pssizemeta | img_url: 'master' }}" class="sizeguide_image small--hide" />   
+        <img src="{{ mpssizemeta | img_url: 'master' }}" class="sizeguide_image medium-up--hide" /> 
+      {% elsif img == blak %}
+        {{ content }}
+      {% else %}
+        <img src="{{ img }}" class="sizeguide_image" />         
+      {% endif %}
+    </span>
+  </tool-tip-trigger>
+{% endif %}

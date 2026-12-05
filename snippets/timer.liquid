@@ -1,0 +1,150 @@
+{% if end_date != blank %}
+  <div class="timer">
+    <div class="timer-display">
+      <div class="timer-block">
+        <span class="timer-block__num js-timer-days">00</span>
+        <span class="timer-block__unit">Days</span>
+      </div>
+      <div class="timer-block">
+        <span class="timer-block__num js-timer-hours">00</span>
+        <span class="timer-block__unit">Hours</span>
+      </div>
+      <div class="timer-block">
+        <span class="timer-block__num js-timer-minutes">00</span>
+        <span class="timer-block__unit">Minutes</span>
+      </div>
+      <div class="timer-block">
+        <span class="timer-block__num js-timer-seconds">00</span>
+        <span class="timer-block__unit">Seconds</span>
+      </div>
+    </div>
+  </div>
+    
+  <style>
+    .timer {
+      background: {{settings.bgcolourtimer}};
+      padding: 5px;
+      color: {{settings.colortexttimer}};
+    }
+    .timer--expired {
+      display: none;
+    }
+    .timer__title {
+      color: {{settings.colortexttimert}};
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 19px;
+      margin: 0;
+      padding-right: 20px;
+      text-align: center;
+    }
+   body .timer-display {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      flex-wrap: wrap;
+     gap: 30px;
+    }
+    .timer-block {
+      position: relative;
+      text-align: center;
+          display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
+    .timer-block__num,
+    .timer-block__unit {
+      letter-spacing: 0;
+      text-align: center;
+      padding: 0 4px;
+      vertical-align: middle;
+    }
+    .timer-block__num {
+      color: var(--rnw-green, #1FD31B);
+      text-align: center;
+      leading-trim: both;
+      text-edge: cap;
+      font-size: 32px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 40px; /* 151.207% */
+    }
+    img.img {
+      width: 100%;
+      position: absolute;
+      left: 0;
+      z-index: -1;
+      right: 0;
+      overflow: hidden;
+    }
+    span.timer-block__num {
+      min-width: 18px;
+      display: inline-block;
+      text-align: right;
+    }
+    span.timer-block__unit {
+      color: var(--rnw-bf-dark-3, #232323);
+      text-align: center;
+      font-size: 10px;
+      font-style: normal;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .timer-block:after {
+      content: "";position: absolute;
+      right: -15px;height: 85%;width: 1px;
+      background: #232323;top: 5px;
+    }
+    .timer-block:last-child:after {
+      content: none;
+    }
+    
+    .timer-block {
+      min-width: 64px;
+    }
+    
+    @media screen and (max-width: 760px) {
+      .timer {
+        flex-direction: column;
+        padding: 5px 0;
+      }
+      h4.timer__title {
+        font-size: 12px;
+        padding: 0;
+      }
+      .timer-block__num, 
+      .timer-block__unit {
+        font-size: 14px;
+      }
+      span.timer-block__num {
+        min-width: 16px;
+      }
+    }
+  </style>
+  <script type="text/javascript">
+    var second = 1000,
+        minute = second * 60,
+        hour = minute * 60,
+        day = hour * 24;
+    var countDown = new Date('{{- end_date -}}').getTime(),
+                             x = setInterval(function() {
+      var now = new Date().getTime();
+      var localVar = "{{section.settings.updatetime}}-{{ page.id }}"
+      if (localStorage.getItem(localVar)) {
+      	countDown = Number(localStorage.getItem(localVar));
+      }
+      distance = countDown - now;
+      $('.js-timer-days').text(Math.floor(distance / (day)));
+      $('.js-timer-hours').text(Math.floor((distance % (day)) / (hour)))
+     $('.js-timer-minutes').text(Math.floor((distance % (hour)) / (minute)))
+      $('.js-timer-seconds').text(Math.floor((distance % (minute)) / second));
+      localStorage.setItem(localVar, countDown);
+    }, second)
+  </script>
+  {% else %}
+    <script>
+      $(document).ready(function() {
+        $('body').addClass('timerexpiredclosed');
+      });
+    </script>
+{% endif %}

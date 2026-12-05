@@ -1,0 +1,114 @@
+<div class="slider-text-image" {% if section.settings.bg %}style="background-color: {{ section.settings.bg }};"{% endif %}>
+  <div class="page-width">
+    <div class="slider-text-image-row">      
+      <div class="slider-text-image-column section-heading">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.37114e-07 6L17 14.5714L17 16L-3.74669e-07 7.42857L-4.37114e-07 6Z" fill="#1FD31B"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M-4.37114e-07 9.53674e-07L17 8.57143L17 10L-3.74669e-07 1.42857L-4.37114e-07 9.53674e-07Z" fill="#1FD31B"/>
+        </svg>
+        <span class="headertextwrp">{{ section.settings.text }}</span>
+      </div>
+      <div class="slider-text-image-row-wrapper-carousel owl-carousel">  
+        {% for block in section.blocks %}
+          <div class="slider-text-image-row-wrapper">  
+            <div class="slider-text-image-column section-image">
+              <img src="{{ block.settings.img | img_url: 'master' }}" class="small--hide" />
+              {% assign mimg = block.settings.img %}
+              {% unless block.settings.mimg == blank %}
+                {% assign mimg = block.settings.mimg %}
+              {% endunless %}
+              <img src="{{ mimg | img_url: 'master' }}" class="medium-up--hide" />
+            </div>
+            <div class="slider-text-image-column section-text">
+              <div class="slider-text">
+                <div class="slider-subtext">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M5.88235 0L0.840336 10H0L5.04202 0L5.88235 0Z" fill="#1FD31B"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.41177 0L4.36975 10H3.52942L8.57143 0L9.41177 0Z" fill="#1FD31B"/>
+                  </svg>
+                  {% unless block.settings.subtext == blank %}
+                    <span>{{ block.settings.subtext }}</span>
+                  {% endunless %}
+                </div>
+                <h2>{{ block.settings.text }}</h2>
+                <div class="rte">
+                  {{ block.settings.desc }}
+                </div>
+              </div>
+              <a class="btn slider_section_btn" href="{{ block.settings.url }}">{{ block.settings.btn }}</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Slider text image",
+    "settings": [
+      {
+        "type": "color",
+        "id": "bg",
+        "label": "Background colour"
+      },
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Title",
+        "default": "<span>By</span> BRAND"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Text & image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "mimg",
+            "label": "Mobile Image"
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "subtext",
+            "label": "Sub-Title",
+            "default": "ON"
+          },
+          {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Desc"
+          },
+          {
+            "type": "text",
+            "default": "Show Now",
+            "id": "btn",
+            "label": "Button text"
+          },
+          {
+            "type": "url",
+            "id": "url",
+            "label": "URL"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Slider text image"
+      }
+    ]
+  }
+{% endschema %}

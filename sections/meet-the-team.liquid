@@ -1,0 +1,233 @@
+<div class="meet-the-team">
+  <div class="bg-section-header"></div>
+  <div class="page-width">
+    <div class="section-header-content">
+      {% if section.settings.title != blank %}
+      <h2>{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.desc != blank %}
+      <div class="rte">{{ section.settings.desc }}</div>
+      {% endif %}
+    </div>
+    <div class="meet-the-team-inner">
+      <div class="meet-the-team-img">
+        {%- for block in section.blocks  -%}
+          <div class="item mteam">
+            <img class="small--meet-the-team" src="{{block.settings.img | img_url: 'master' }}" />
+            <div class="content_info">
+              <h3>{{ block.settings.name }}</h3>
+              <p>{{ block.settings.position }}</p>
+            </div>
+            <div class="modal-wrapper-team">
+              <div class="modal_team">
+                <div class="btn-close"></div>
+                <div class="clear"></div>
+                <div class="content">
+                  <div class="img">
+                    <img class="small--meet-the-team" src="{{block.settings.img | img_url: 'master' }}" />
+                  </div>
+                  <div class="rte">
+                  <h3>{{ block.settings.name }}</h3>
+                  <p class="position-modal">{{ block.settings.position }}</p>
+                    <div class="inrte">
+                     {{ block.settings.about }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+        
+      </div>
+
+      {% if section.settings.img != blank %}
+        <div class="btm_desc_container">
+          <div class="rte btre">
+            {{ section.settings.bdesc }}
+          </div>
+          <div class="bimg">
+            <img src="{{ section.settings.img | img_url: 'master' }}" />
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Meet the team",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc"
+      },
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Bottom Image"
+      },
+      {
+        "type": "richtext",
+        "id": "bdesc",
+        "label": "Bottom Desc"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Meet the team",
+        "category":"Image"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Name",
+            "default": "Andrew Whittingham"
+          },
+          {
+            "type": "text",
+            "id": "position",
+            "label": "Position",
+            "default": "Managing Director"
+          },
+          {
+            "type": "richtext",
+            "id": "about",
+            "label": "About"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+  .btn-close {
+	 cursor: pointer;
+	 position: relative;
+	 right: -5px;
+	 top: 5px;
+	 margin: 3px;
+	 width: 20px;
+	 height: 20px;
+	 float: right;
+  }
+   .clear {
+  	 clear: both;
+  }
+   .btn-close::before, .btn-close::after {
+  	 content: '';
+  	 height: 2px;
+  	 display: block;
+  	 background: #d6d6d6;
+  }
+   .btn-close::before {
+  	 margin-top: 10px;
+  	 -webkit-transform: rotate(45deg);
+  	 -moz-transform: rotate(45deg);
+  	 -o-transform: rotate(45deg);
+  	 transform: rotate(45deg);
+  }
+   .btn-close::after {
+  	 margin-top: -2px;
+  	 -webkit-transform: rotate(-45deg);
+  	 -moz-transform: rotate(-45deg);
+  	 -o-transform: rotate(-45deg);
+  	 transform: rotate(-45deg);
+  }
+   .btn-close:hover:after, .btn-close:hover:before {
+  	 background: #ff8cb4;
+  }
+   .modal-wrapper-team {
+  	 display: flex;
+  	 z-index: 999;
+  	 width: 100%;
+  	 height: 100%;
+  	 position: fixed;
+  	 visibility: hidden;
+  	 top: 0;
+  	 left: 0;
+  	 background: rgba(25, 18, 12, 0.3);
+  	 opacity: 0;
+  	 filter: alpha(opacity=0);
+  	 -webkit-transition: all 0.3s ease-in-out;
+  	 -moz-transition: all 0.3s ease-in-out;
+  	 -o-transition: all 0.3s ease-in-out;
+  	 transition: all 0.3s ease-in-out;
+  }
+   .modal-wrapper-team.open {
+  	 visibility: visible;
+  	 opacity: 1;
+  	 filter: alpha(opacity=1);
+  }
+   .modal_team {
+  	 padding-left: 15px;
+  	 padding-right: 15px;
+  	 display: inline-block;
+  	     height: 70%;
+    width: 90%;
+    max-width: 890px;
+    max-height: 600px;
+  	 position: relative;
+  	 margin: auto;
+  	 background: #e8e8e8;
+  	 background: -webkit-linear-gradient(bottom, #e8e8e8, #fff);
+  	 background: -o-linear-gradient(bottom, #e8e8e8, #fff);
+  	 background: linear-gradient(to top, #e8e8e8, #fff);
+  	 box-shadow: 0px 16px 16px -6px rgba(47, 46, 38, 0.5);
+  	 opacity: 0;
+  	 filter: alpha(opacity=0);
+  	 -webkit-transition: all 0.3s ease-in-out;
+  	 -moz-transition: all 0.3s ease-in-out;
+  	 -o-transition: all 0.3s ease-in-out;
+  	 transition: all 0.3s ease-in-out;
+  	 -ms-transform: scale(0.7);
+  	/* IE 9 */
+  	 -webkit-transform: scale(0.7);
+  	/* Safari */
+  	 transform: scale(0.7);
+  }
+   .modal-wrapper-team.open .modal_team {
+  	 opacity: 1;
+  	 filter: alpha(opacity=100);
+  	 -ms-transform: scale(1);
+  	/* IE 9 */
+  	 -webkit-transform: scale(1);
+  	/* Safari */
+  	 transform: scale(1);
+  }
+   .content {
+  	 text-align: center;
+  }
+   @media screen and (max-width: 425px) {
+  	 .modal_team {
+  		 width: 100%;
+  		 height: 70%;
+  		 padding: 0;
+  	}
+  	 .btn-close {
+  		 right: 5px;
+  	}
+  }
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

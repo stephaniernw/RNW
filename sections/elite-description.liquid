@@ -1,0 +1,126 @@
+<div class="elite-entry-btm-content">
+
+  <div class="case-soldout">
+    <h3>{{ section.settings.title }}</h3>
+    <div class="rte">
+      {{ section.settings.desc }}
+    </div>
+
+    <div class="rnw-elite-entry-left-col-bottom-sec">
+      <div class="rnw-elite-entry-inner-lower-content">
+        {{ section.settings.race }}
+      </div>
+      
+      <div class="rnw-elite-entry-race-detail-main-wrp-sold-out"> 
+        <div class="rnw-elite-entry-race-detail-main">
+          <div class="rnw-elite-entry-race-detail">
+            Male
+          </div>
+          <div class="rnw-elite-entry-race-detail">
+            <b>{{ section.settings.racem }}</b> <span>mins</span>	
+          </div>
+        </div>
+        <div class="rnw-elite-entry-race-detail-main">
+          <div class="rnw-elite-entry-race-detail">
+            Female
+          </div>
+          <div class="rnw-elite-entry-race-detail">
+            <b>{{ section.settings.racef }}</b> <span>mins</span>	
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+
+<br/>
+    <div class="rnw-elite-entry-left-col-bottom-sec">
+      <div class="rnw-elite-entry-inner-lower-content">
+        {{ section.settings.race2 }}
+      </div>
+      
+      <div class="rnw-elite-entry-race-detail-main-wrp-sold-out"> 
+        <div class="rnw-elite-entry-race-detail-main">
+          <div class="rnw-elite-entry-race-detail">
+            Male
+          </div>
+          <div class="rnw-elite-entry-race-detail">
+            <b>{{ section.settings.racem2 }}</b> <span>mins</span>	
+          </div>
+        </div>
+        <div class="rnw-elite-entry-race-detail-main">
+          <div class="rnw-elite-entry-race-detail">
+            Female
+          </div>
+          <div class="rnw-elite-entry-race-detail">
+            <b>{{ section.settings.racef2 }}</b> <span>mins</span>	
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Elite Description",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "In Case of Race Sold out:"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Desc",
+        "default": "<p>We always wish to encourage a strong field at the our races, <br/>so if a 10K race has sold out but you are under one of these qualifying times then please contact <br/><strong>run@runnorthwest.co.uk</strong> and we will be able to offer you a place at the normal entry fee:</p>"
+      },
+      {
+        "type": "text",
+        "id": "race",
+        "label": "Race distance",
+        "default": "10k"
+      },
+      {
+        "type": "text",
+        "id": "racem",
+        "label": "Male Value",
+        "default": "Sub 33:00"
+      },
+      {
+        "type": "text",
+        "id": "racef",
+        "label": "Female Value",
+        "default": "Sub 37:00"
+      },
+      {
+        "type": "text",
+        "id": "race2",
+        "label": "Race distance",
+        "default": "Half Marathon"
+      },
+      {
+        "type": "text",
+        "id": "racem2",
+        "label": "Male Value",
+        "default": "Sub 67:00"
+      },
+      {
+        "type": "text",
+        "id": "racef2",
+        "label": "Female Value",
+        "default": "Sub 81:00"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Elite Description"
+      }
+    ]
+  }
+{% endschema %}

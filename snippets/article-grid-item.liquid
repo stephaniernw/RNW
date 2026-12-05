@@ -1,0 +1,123 @@
+{%- assign fixed_aspect_ratio = false -%}
+{% unless image_size == 'natural' %}
+  {%- assign fixed_aspect_ratio = true -%}
+{% endunless %}
+
+<div class="grid__item {{ grid_item_width }} {% if index == 1 %}first_index_blog{% endif %}" data-aos="row-of-{{ per_row }}">
+  <div class="grid">
+    <div class="grid__item small--one-third">
+      {%- if article.image -%}
+        <a href="{{ article.url }}" class="article__grid-image" aria-label="{{ article.title | escape }}">
+          {%- if fixed_aspect_ratio -%}
+            <div class="image-wrap">
+              <div
+                class="grid__image-ratio grid__image-ratio--{{ image_size }}">
+                {%- render 'image-element',
+                  img: article.image,
+                  sizes: '33vw',
+                  widths: '360, 540, 720, 900, 1080',
+                -%}
+              </div>
+            </div>
+          {%- else -%}
+            <div class="image-wrap" style="height: 0; padding-bottom: {{ 100 | divided_by: article.image.aspect_ratio }}%;">
+              {%- render 'image-element',
+                img: article.image,
+                sizes: '33vw',
+                widths: '180, 360, 540, 720, 900, 1080',
+              -%}
+            </div>
+          {%- endif -%}
+        </a>
+      {%- else -%}
+        <div class="article__grid-image">
+          {%- if fixed_aspect_ratio -%}
+            <div class="image-wrap">
+              <div
+                class="grid__image-ratio grid__image-ratio--{{ image_size }}">
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="grid__item small--two-thirds">
+      <div class="article__grid-meta">
+        {%- if section.settings.blog_show_date or article.tags.size > 0 or articles.comments_count > 0 -%}
+          <div class="article__date">
+            
+            {% unless article.metafields.custom.info == blank %}
+              <p class="articlemeta">{{ article.metafields.custom.info }}</p>
+            {% endunless %}
+            
+            {%- if section.settings.blog_show_tags and article.tags.size > 0 -%}
+              {%- for tag in article.tags -%}
+                {% if tag contains "_" %}{%- assign tag_starts_with = tag | slice: 0 -%}{% if tag_starts_with == "_" %}{% if tag_count %}{%- assign tag_count = tag_count | minus: 1 | at_least: 0 -%}{% endif %}{% continue %}{% endif %}{% endif %}
+                <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a> &middot;
+              {%- endfor -%}
+            {%- endif -%}
+            {%- if section.settings.blog_show_comments and article.comments_count > 0 -%}
+              <a href="{{ article.url }}#comments">
+                {{ 'blogs.comments.with_count' | t: count: article.comments_count }}
+              </a> &middot;
+            {%- endif -%}
+            {%- if section.settings.blog_show_date -%}
+              {{ article.published_at | time_tag: format: 'month_day_year' }}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <a href="{{ article.url }}" class="article__title">
+          <span>{{ article.title }}</span>
+          {% unless showexcerpt == true %}
+            <p>Read more</p>
+          {% endunless %}
+        </a>
+
+        {%- if section.settings.blog_show_author -%}
+          <div class="article__author">by {{ article.author }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.blog_show_excerpt and showexcerpt == true -%}
+          <div class="rte article__excerpt">
+            {%- if article.excerpt.size > 0 -%}
+              {{ article.excerpt }}
+            {%- else -%}
+              {{ article.content | strip_html | truncatewords: 40 }}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {% if showexcerpt == true %}
+        <a href="{{ article.url }}" class="article__title">
+            <p>Read more</p>
+        </a>          
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% comment %}
+{% assign blogpro = blog.metafields.custom.featured_product.value %}
+{% if blogpro != blank and index == 6 %}
+  <div class="grid__item featured_product_blog">
+    <a href="{{ blogpro.url }}">
+      <div class="blog_content">
+        <h2>{{ blog.metafields.custom.featured_image_title }}</h2>
+        <p>{{ blogpro.title }}</p>
+        <span class="btn button">Shop now</span>
+      </div>
+      {% unless blog.metafields.custom.featured_product_image == blank %}
+        <img src="{{ blog.metafields.custom.featured_product_image | img_url: 'master' }}" class="small--hide" />
+        {% assign mimg = blog.metafields.custom.featured_product_image %}
+        {% unless blog.metafields.custom.mobile_featured_image == blank %}
+          {% assign mimg = blog.metafields.custom.mobile_featured_image %}
+        {% endunless %}
+        <img src="{{ mimg | img_url: 'master' }}" class="medium-up--hide" />
+      {% endunless %}
+    </a>
+  </div>
+{% endif %}
+{% endcomment %}
+
+    
