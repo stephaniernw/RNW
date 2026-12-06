@@ -1,0 +1,97 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show": true
+      }
+    },
+    "rich_text_8rRM77": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_iUBPrk": {
+          "type": "heading",
+          "settings": {
+            "title": "TATTON YULE YOMP 1OK RACE DAY BOOKLET"
+          }
+        },
+        "text_3hWQAT": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p><strong>PLEASE READ CAREFULLY</strong></p><p>This race information booklet includes everything you need to know about the start, finish, number collection, parking and much more.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_iUBPrk",
+        "text_3hWQAT"
+      ],
+      "name": "t:sections.rich-text.presets.rich_text.name",
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": false
+      }
+    },
+    "event_banner_xjxyXR": {
+      "type": "event-banner",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "sectoptitle": "",
+        "topdesc": "",
+        "btn": "",
+        "url": "",
+        "btn2": "",
+        "url2": "",
+        "btn3": "",
+        "url3": "",
+        "btn4": "",
+        "url4": "",
+        "text": "Join us for",
+        "midtitle": "Wilmslow Festive 10K 2026",
+        "subtext": "<p>The Wilmslow Festive 10K is our traditional festive curtain raiser, helping to kick start the festive season – whether you are chasing an end of year PB or looking forward to the festive fancy dress. This race sells out in advance every year!<br/><br/>Starting in the town centre of Wilmslow this one lap course is perfect for fast times ran on scenic country roads, before finishing on Mobberley Road/Sandy Lane.<br/><br/>Event Postcode: SK9 5EB.</p><p>The race is licensed by UKA.</p>"
+      }
+    },
+    "advanced_content_KtPU9n": {
+      "type": "advanced-content",
+      "blocks": {
+        "liquid_cTaXNr": {
+          "type": "liquid",
+          "settings": {
+            "code": "<a href=\"https://7694074f.flowpaper.com/TattonYuleYomp10kRaceBooklet20268/\" class=\"fp-embed\" data-fp-width=\"100%\" data-fp-height=\"100%\" style=\"max-width: 100%\">Tatton Yule Yomp 2026 Race Booklet</a><script async defer src=\"https://cdn-online.flowpaper.com/zine/4.1.7/js/embed.min.js\"></script>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "liquid_cTaXNr"
+      ],
+      "name": "t:sections.advanced-content.presets.custom_content.name",
+      "settings": {
+        "bg": "",
+        "full_width": false,
+        "space_around": false,
+        "lazyload_images": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_8rRM77",
+    "event_banner_xjxyXR",
+    "advanced_content_KtPU9n"
+  ]
+}
